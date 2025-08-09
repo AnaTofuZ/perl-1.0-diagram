@@ -1,0 +1,23 @@
+GIT
+  remote: https://github.com/ruby/lrama
+  revision: fd9744d1923df4273324897bdc51bc473958c672
+  specs:
+    lrama (0.7.0)
+
+GEM
+  remote: https://rubygems.org/
+  specs:
+    racc (1.8.1)
+    railroad_diagrams (0.3.0)
+
+PLATFORMS
+  arm64-darwin-24
+  ruby
+
+DEPENDENCIES
+  lrama!
+  racc
+  railroad_diagrams
+
+BUNDLED WITH
+   2.6.9

@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lrama syntax diagrams</title>
+
+  <style>
+    * {
+  color: #333333;
+}
+svg.railroad-diagram {
+  background-color: white;
+}
+svg.railroad-diagram path {
+  stroke-width:3;
+  stroke:black;
+  fill:rgba(0,0,0,0);
+}
+svg.railroad-diagram text {
+  font:bold 14px monospace;
+  text-anchor:middle;
+}
+svg.railroad-diagram text.label {
+  text-anchor:start;
+}
+svg.railroad-diagram text.comment {
+  font:italic 12px monospace;
+}
+svg.railroad-diagram rect {
+  stroke-width:3;
+  stroke: #333333;
+  fill:hsl(120,100%,90%);
+}
+svg.railroad-diagram path {
+  stroke: #333333;
+}
+svg.railroad-diagram .terminal rect {
+  fill: hsl(190, 100%, 83%);
+}
+svg.railroad-diagram .non-terminal rect {
+  fill: hsl(223, 100%, 83%);
+}
+svg.railroad-diagram rect.group-box {
+  stroke: gray;
+  stroke-dasharray: 10 5;
+  fill: none;
+}
+
+    .diagram-header {
+        display: inline-block;
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: -8px;
+        text-align: center;
+    }
+
+    svg {
+        width: 100%;
+    }
+
+    svg.railroad-diagram g.non-terminal text {
+        cursor: pointer;
+    }
+
+    h2.hover-header {
+        background-color: #90ee90;
+    }
+
+    svg.railroad-diagram g.non-terminal.hover-g rect {
+        fill: #eded91;
+        stroke: 5;
+    }
+
+    svg.railroad-diagram g.terminal.hover-g rect {
+        fill: #eded91;
+        stroke: 5;
+    }
+  </style>
+</head>
+
+<body align="center">
+  
+<h2 class="diagram-header">$accept</h2><svg class="railroad-diagram" height="62" viewBox="0 0 256.5 62" width="256.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M216.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h0.0" /><path d="M196.5 31h0.0" /><g class="non-terminal ">
+<path d="M60.0 31h0.0" /><path d="M114.0 31h0.0" /><rect height="22" width="54" x="60" y="20"></rect><text x="87" y="35">prog</text></g><path d="M114.0 31h10" /><path d="M124.0 31h10" /><g class="terminal ">
+<path d="M134.0 31h0.0" /><path d="M196.5 31h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="134" y="20"></rect><text x="165.25" y="35">YYEOF</text></g></g><path d="M196.5 31h20" /></g><path d="M 216.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">prog</h2><svg class="railroad-diagram" height="62" viewBox="0 0 199.5 62" width="199.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M159.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h0.0" /><path d="M139.5 31h0.0" /><g class="non-terminal ">
+<path d="M60.0 31h0.0" /><path d="M139.5 31h0.0" /><rect height="22" width="79.5" x="60" y="20"></rect><text x="99.75" y="35">lineseq</text></g></g><path d="M139.5 31h20" /></g><path d="M 159.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">compblock</h2><svg class="railroad-diagram" height="92" viewBox="0 0 373.0 92" width="373.0">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M333.0 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h0.0" /><path d="M313.0 31h0.0" /><g class="non-terminal ">
+<path d="M60.0 31h0.0" /><path d="M122.5 31h0.0" /><rect height="22" width="62.5" x="60" y="20"></rect><text x="91.25" y="35">block</text></g><path d="M122.5 31h10" /><path d="M132.5 31h10" /><g class="terminal ">
+<path d="M142.5 31h0.0" /><path d="M230.5 31h0.0" /><rect height="22" rx="10" ry="10" width="88" x="142.5" y="20"></rect><text x="186.5" y="35">CONTINUE</text></g><path d="M230.5 31h10" /><path d="M240.5 31h10" /><g class="non-terminal ">
+<path d="M250.5 31h0.0" /><path d="M313.0 31h0.0" /><rect height="22" width="62.5" x="250.5" y="20"></rect><text x="281.75" y="35">block</text></g></g><path d="M313.0 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h58.25" /><path d="M254.75 61h58.25" /><g class="non-terminal ">
+<path d="M118.25 61h0.0" /><path d="M180.75 61h0.0" /><rect height="22" width="62.5" x="118.25" y="50"></rect><text x="149.5" y="65">block</text></g><path d="M180.75 61h10" /><path d="M190.75 61h10" /><g class="non-terminal ">
+<path d="M200.75 61h0.0" /><path d="M254.75 61h0.0" /><rect height="22" width="54" x="200.75" y="50"></rect><text x="227.75" y="65">else</text></g></g><path d="M313.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /></g><path d="M 333.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">else</h2><svg class="railroad-diagram" height="111" viewBox="0 0 504.0 111" width="504.0">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 20v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 30h0.0" /><path d="M464.0 30h0.0" /><path d="M40.0 30h20" /><g>
+<path d="M60.0 30h384.0" /></g><path d="M444.0 30h20" /><path d="M40.0 30a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 50h123.75" /><path d="M320.25 50h123.75" /><g class="terminal ">
+<path d="M183.75 50h0.0" /><path d="M237.75 50h0.0" /><rect height="22" rx="10" ry="10" width="54" x="183.75" y="39"></rect><text x="210.75" y="54">ELSE</text></g><path d="M237.75 50h10" /><path d="M247.75 50h10" /><g class="non-terminal ">
+<path d="M257.75 50h0.0" /><path d="M320.25 50h0.0" /><rect height="22" width="62.5" x="257.75" y="39"></rect><text x="289" y="54">block</text></g></g><path d="M444.0 50a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /><path d="M40.0 30a10 10 0 0 1 10 10v30a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 80h0.0" /><path d="M444.0 80h0.0" /><g class="terminal ">
+<path d="M60.0 80h0.0" /><path d="M122.5 80h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="60" y="69"></rect><text x="91.25" y="84">ELSIF</text></g><path d="M122.5 80h10" /><path d="M132.5 80h10" /><g class="terminal ">
+<path d="M142.5 80h0.0" /><path d="M188.0 80h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="142.5" y="69"></rect><text x="165.25" y="84">&apos;(&apos;</text></g><path d="M188.0 80h10" /><path d="M198.0 80h10" /><g class="non-terminal ">
+<path d="M208.0 80h0.0" /><path d="M262.0 80h0.0" /><rect height="22" width="54" x="208" y="69"></rect><text x="235" y="84">expr</text></g><path d="M262.0 80h10" /><path d="M272.0 80h10" /><g class="terminal ">
+<path d="M282.0 80h0.0" /><path d="M327.5 80h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="282" y="69"></rect><text x="304.75" y="84">&apos;)&apos;</text></g><path d="M327.5 80h10" /><path d="M337.5 80h10" /><g class="non-terminal ">
+<path d="M347.5 80h0.0" /><path d="M444.0 80h0.0" /><rect height="22" width="96.5" x="347.5" y="69"></rect><text x="395.75" y="84">compblock</text></g></g><path d="M444.0 80a10 10 0 0 0 10 -10v-30a10 10 0 0 1 10 -10" /></g><path d="M 464.0 30 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">block</h2><svg class="railroad-diagram" height="62" viewBox="0 0 330.5 62" width="330.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M290.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h0.0" /><path d="M270.5 31h0.0" /><g class="terminal ">
+<path d="M60.0 31h0.0" /><path d="M105.5 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="60" y="20"></rect><text x="82.75" y="35">&apos;{&apos;</text></g><path d="M105.5 31h10" /><path d="M115.5 31h10" /><g class="non-terminal ">
+<path d="M125.5 31h0.0" /><path d="M205.0 31h0.0" /><rect height="22" width="79.5" x="125.5" y="20"></rect><text x="165.25" y="35">lineseq</text></g><path d="M205.0 31h10" /><path d="M215.0 31h10" /><g class="terminal ">
+<path d="M225.0 31h0.0" /><path d="M270.5 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="225" y="20"></rect><text x="247.75" y="35">&apos;}&apos;</text></g></g><path d="M270.5 31h20" /></g><path d="M 290.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">lineseq</h2><svg class="railroad-diagram" height="81" viewBox="0 0 273.5 81" width="273.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 20v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 30h0.0" /><path d="M233.5 30h0.0" /><path d="M40.0 30h20" /><g>
+<path d="M60.0 30h153.5" /></g><path d="M213.5 30h20" /><path d="M40.0 30a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 50h0.0" /><path d="M213.5 50h0.0" /><g class="non-terminal ">
+<path d="M60.0 50h0.0" /><path d="M139.5 50h0.0" /><rect height="22" width="79.5" x="60" y="39"></rect><text x="99.75" y="54">lineseq</text></g><path d="M139.5 50h10" /><path d="M149.5 50h10" /><g class="non-terminal ">
+<path d="M159.5 50h0.0" /><path d="M213.5 50h0.0" /><rect height="22" width="54" x="159.5" y="39"></rect><text x="186.5" y="54">line</text></g></g><path d="M213.5 50a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><path d="M 233.5 30 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">line</h2><svg class="railroad-diagram" height="182" viewBox="0 0 339.0 182" width="339.0">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M299.0 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h82.5" /><path d="M196.5 31h82.5" /><g class="non-terminal ">
+<path d="M142.5 31h0.0" /><path d="M196.5 31h0.0" /><rect height="22" width="54" x="142.5" y="20"></rect><text x="169.5" y="35">decl</text></g></g><path d="M279.0 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h41.25" /><path d="M237.75 61h41.25" /><g class="non-terminal ">
+<path d="M101.25 61h0.0" /><path d="M163.75 61h0.0" /><rect height="22" width="62.5" x="101.25" y="50"></rect><text x="132.5" y="65">label</text></g><path d="M163.75 61h10" /><path d="M173.75 61h10" /><g class="non-terminal ">
+<path d="M183.75 61h0.0" /><path d="M237.75 61h0.0" /><rect height="22" width="54" x="183.75" y="50"></rect><text x="210.75" y="65">cond</text></g></g><path d="M279.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 91h82.5" /><path d="M196.5 91h82.5" /><g class="non-terminal ">
+<path d="M142.5 91h0.0" /><path d="M196.5 91h0.0" /><rect height="22" width="54" x="142.5" y="80"></rect><text x="169.5" y="95">loop</text></g></g><path d="M279.0 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 121h45.5" /><path d="M233.5 121h45.5" /><g class="non-terminal ">
+<path d="M105.5 121h0.0" /><path d="M168.0 121h0.0" /><rect height="22" width="62.5" x="105.5" y="110"></rect><text x="136.75" y="125">label</text></g><path d="M168.0 121h10" /><path d="M178.0 121h10" /><g class="terminal ">
+<path d="M188.0 121h0.0" /><path d="M233.5 121h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="188" y="110"></rect><text x="210.75" y="125">&apos;;&apos;</text></g></g><path d="M279.0 121a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v100a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 151h0.0" /><path d="M279.0 151h0.0" /><g class="non-terminal ">
+<path d="M60.0 151h0.0" /><path d="M122.5 151h0.0" /><rect height="22" width="62.5" x="60" y="140"></rect><text x="91.25" y="155">label</text></g><path d="M122.5 151h10" /><path d="M132.5 151h10" /><g class="non-terminal ">
+<path d="M142.5 151h0.0" /><path d="M213.5 151h0.0" /><rect height="22" width="71" x="142.5" y="140"></rect><text x="178" y="155">sideff</text></g><path d="M213.5 151h10" /><path d="M223.5 151h10" /><g class="terminal ">
+<path d="M233.5 151h0.0" /><path d="M279.0 151h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="233.5" y="140"></rect><text x="256.25" y="155">&apos;;&apos;</text></g></g><path d="M279.0 151a10 10 0 0 0 10 -10v-100a10 10 0 0 1 10 -10" /></g><path d="M 299.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">sideff</h2><svg class="railroad-diagram" height="122" viewBox="0 0 273.5 122" width="273.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M233.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h49.75" /><path d="M163.75 31h49.75" /><g class="non-terminal ">
+<path d="M109.75 31h0.0" /><path d="M163.75 31h0.0" /><rect height="22" width="54" x="109.75" y="20"></rect><text x="136.75" y="35">expr</text></g></g><path d="M213.5 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h0.0" /><path d="M213.5 61h0.0" /><g class="non-terminal ">
+<path d="M60.0 61h0.0" /><path d="M114.0 61h0.0" /><rect height="22" width="54" x="60" y="50"></rect><text x="87" y="65">expr</text></g><path d="M114.0 61h10" /><path d="M124.0 61h10" /><g class="non-terminal ">
+<path d="M134.0 61h0.0" /><path d="M213.5 61h0.0" /><rect height="22" width="79.5" x="134" y="50"></rect><text x="173.75" y="65">condmod</text></g></g><path d="M213.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 91h0.0" /><path d="M213.5 91h0.0" /><g class="non-terminal ">
+<path d="M60.0 91h0.0" /><path d="M114.0 91h0.0" /><rect height="22" width="54" x="60" y="80"></rect><text x="87" y="95">expr</text></g><path d="M114.0 91h10" /><path d="M124.0 91h10" /><g class="non-terminal ">
+<path d="M134.0 91h0.0" /><path d="M213.5 91h0.0" /><rect height="22" width="79.5" x="134" y="80"></rect><text x="173.75" y="95">loopmod</text></g></g><path d="M213.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /></g><path d="M 233.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">cond</h2><svg class="railroad-diagram" height="152" viewBox="0 0 512.5 152" width="512.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M472.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h17.0" /><path d="M435.5 31h17.0" /><g class="terminal ">
+<path d="M77.0 31h0.0" /><path d="M114.0 31h0.0" /><rect height="22" rx="10" ry="10" width="37" x="77" y="20"></rect><text x="95.5" y="35">IF</text></g><path d="M114.0 31h10" /><path d="M124.0 31h10" /><g class="terminal ">
+<path d="M134.0 31h0.0" /><path d="M179.5 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="134" y="20"></rect><text x="156.75" y="35">&apos;(&apos;</text></g><path d="M179.5 31h10" /><path d="M189.5 31h10" /><g class="non-terminal ">
+<path d="M199.5 31h0.0" /><path d="M253.5 31h0.0" /><rect height="22" width="54" x="199.5" y="20"></rect><text x="226.5" y="35">expr</text></g><path d="M253.5 31h10" /><path d="M263.5 31h10" /><g class="terminal ">
+<path d="M273.5 31h0.0" /><path d="M319.0 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="273.5" y="20"></rect><text x="296.25" y="35">&apos;)&apos;</text></g><path d="M319.0 31h10" /><path d="M329.0 31h10" /><g class="non-terminal ">
+<path d="M339.0 31h0.0" /><path d="M435.5 31h0.0" /><rect height="22" width="96.5" x="339" y="20"></rect><text x="387.25" y="35">compblock</text></g></g><path d="M452.5 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h0.0" /><path d="M452.5 61h0.0" /><g class="terminal ">
+<path d="M60.0 61h0.0" /><path d="M131.0 61h0.0" /><rect height="22" rx="10" ry="10" width="71" x="60" y="50"></rect><text x="95.5" y="65">UNLESS</text></g><path d="M131.0 61h10" /><path d="M141.0 61h10" /><g class="terminal ">
+<path d="M151.0 61h0.0" /><path d="M196.5 61h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="151" y="50"></rect><text x="173.75" y="65">&apos;(&apos;</text></g><path d="M196.5 61h10" /><path d="M206.5 61h10" /><g class="non-terminal ">
+<path d="M216.5 61h0.0" /><path d="M270.5 61h0.0" /><rect height="22" width="54" x="216.5" y="50"></rect><text x="243.5" y="65">expr</text></g><path d="M270.5 61h10" /><path d="M280.5 61h10" /><g class="terminal ">
+<path d="M290.5 61h0.0" /><path d="M336.0 61h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="290.5" y="50"></rect><text x="313.25" y="65">&apos;)&apos;</text></g><path d="M336.0 61h10" /><path d="M346.0 61h10" /><g class="non-terminal ">
+<path d="M356.0 61h0.0" /><path d="M452.5 61h0.0" /><rect height="22" width="96.5" x="356" y="50"></rect><text x="404.25" y="65">compblock</text></g></g><path d="M452.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 91h78.25" /><path d="M374.25 91h78.25" /><g class="terminal ">
+<path d="M138.25 91h0.0" /><path d="M175.25 91h0.0" /><rect height="22" rx="10" ry="10" width="37" x="138.25" y="80"></rect><text x="156.75" y="95">IF</text></g><path d="M175.25 91h10" /><path d="M185.25 91h10" /><g class="non-terminal ">
+<path d="M195.25 91h0.0" /><path d="M257.75 91h0.0" /><rect height="22" width="62.5" x="195.25" y="80"></rect><text x="226.5" y="95">block</text></g><path d="M257.75 91h10" /><path d="M267.75 91h10" /><g class="non-terminal ">
+<path d="M277.75 91h0.0" /><path d="M374.25 91h0.0" /><rect height="22" width="96.5" x="277.75" y="80"></rect><text x="326" y="95">compblock</text></g></g><path d="M452.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 121h61.25" /><path d="M391.25 121h61.25" /><g class="terminal ">
+<path d="M121.25 121h0.0" /><path d="M192.25 121h0.0" /><rect height="22" rx="10" ry="10" width="71" x="121.25" y="110"></rect><text x="156.75" y="125">UNLESS</text></g><path d="M192.25 121h10" /><path d="M202.25 121h10" /><g class="non-terminal ">
+<path d="M212.25 121h0.0" /><path d="M274.75 121h0.0" /><rect height="22" width="62.5" x="212.25" y="110"></rect><text x="243.5" y="125">block</text></g><path d="M274.75 121h10" /><path d="M284.75 121h10" /><g class="non-terminal ">
+<path d="M294.75 121h0.0" /><path d="M391.25 121h0.0" /><rect height="22" width="96.5" x="294.75" y="110"></rect><text x="343" y="125">compblock</text></g></g><path d="M452.5 121a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10" /></g><path d="M 472.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">loop</h2><svg class="railroad-diagram" height="212" viewBox="0 0 840.0 212" width="840.0">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M800.0 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h122.5" /><path d="M657.5 31h122.5" /><g class="non-terminal ">
+<path d="M182.5 31h0.0" /><path d="M245.0 31h0.0" /><rect height="22" width="62.5" x="182.5" y="20"></rect><text x="213.75" y="35">label</text></g><path d="M245.0 31h10" /><path d="M255.0 31h10" /><g class="terminal ">
+<path d="M265.0 31h0.0" /><path d="M327.5 31h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="265" y="20"></rect><text x="296.25" y="35">WHILE</text></g><path d="M327.5 31h10" /><path d="M337.5 31h10" /><g class="terminal ">
+<path d="M347.5 31h0.0" /><path d="M393.0 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="347.5" y="20"></rect><text x="370.25" y="35">&apos;(&apos;</text></g><path d="M393.0 31h10" /><path d="M403.0 31h10" /><g class="non-terminal ">
+<path d="M413.0 31h0.0" /><path d="M475.5 31h0.0" /><rect height="22" width="62.5" x="413" y="20"></rect><text x="444.25" y="35">texpr</text></g><path d="M475.5 31h10" /><path d="M485.5 31h10" /><g class="terminal ">
+<path d="M495.5 31h0.0" /><path d="M541.0 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="495.5" y="20"></rect><text x="518.25" y="35">&apos;)&apos;</text></g><path d="M541.0 31h10" /><path d="M551.0 31h10" /><g class="non-terminal ">
+<path d="M561.0 31h0.0" /><path d="M657.5 31h0.0" /><rect height="22" width="96.5" x="561" y="20"></rect><text x="609.25" y="35">compblock</text></g></g><path d="M780.0 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h126.75" /><path d="M653.25 61h126.75" /><g class="non-terminal ">
+<path d="M186.75 61h0.0" /><path d="M249.25 61h0.0" /><rect height="22" width="62.5" x="186.75" y="50"></rect><text x="218" y="65">label</text></g><path d="M249.25 61h10" /><path d="M259.25 61h10" /><g class="terminal ">
+<path d="M269.25 61h0.0" /><path d="M331.75 61h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="269.25" y="50"></rect><text x="300.5" y="65">UNTIL</text></g><path d="M331.75 61h10" /><path d="M341.75 61h10" /><g class="terminal ">
+<path d="M351.75 61h0.0" /><path d="M397.25 61h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="351.75" y="50"></rect><text x="374.5" y="65">&apos;(&apos;</text></g><path d="M397.25 61h10" /><path d="M407.25 61h10" /><g class="non-terminal ">
+<path d="M417.25 61h0.0" /><path d="M471.25 61h0.0" /><rect height="22" width="54" x="417.25" y="50"></rect><text x="444.25" y="65">expr</text></g><path d="M471.25 61h10" /><path d="M481.25 61h10" /><g class="terminal ">
+<path d="M491.25 61h0.0" /><path d="M536.75 61h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="491.25" y="50"></rect><text x="514" y="65">&apos;)&apos;</text></g><path d="M536.75 61h10" /><path d="M546.75 61h10" /><g class="non-terminal ">
+<path d="M556.75 61h0.0" /><path d="M653.25 61h0.0" /><rect height="22" width="96.5" x="556.75" y="50"></rect><text x="605" y="65">compblock</text></g></g><path d="M780.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 91h188.0" /><path d="M592.0 91h188.0" /><g class="non-terminal ">
+<path d="M248.0 91h0.0" /><path d="M310.5 91h0.0" /><rect height="22" width="62.5" x="248" y="80"></rect><text x="279.25" y="95">label</text></g><path d="M310.5 91h10" /><path d="M320.5 91h10" /><g class="terminal ">
+<path d="M330.5 91h0.0" /><path d="M393.0 91h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="330.5" y="80"></rect><text x="361.75" y="95">WHILE</text></g><path d="M393.0 91h10" /><path d="M403.0 91h10" /><g class="non-terminal ">
+<path d="M413.0 91h0.0" /><path d="M475.5 91h0.0" /><rect height="22" width="62.5" x="413" y="80"></rect><text x="444.25" y="95">block</text></g><path d="M475.5 91h10" /><path d="M485.5 91h10" /><g class="non-terminal ">
+<path d="M495.5 91h0.0" /><path d="M592.0 91h0.0" /><rect height="22" width="96.5" x="495.5" y="80"></rect><text x="543.75" y="95">compblock</text></g></g><path d="M780.0 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 121h188.0" /><path d="M592.0 121h188.0" /><g class="non-terminal ">
+<path d="M248.0 121h0.0" /><path d="M310.5 121h0.0" /><rect height="22" width="62.5" x="248" y="110"></rect><text x="279.25" y="125">label</text></g><path d="M310.5 121h10" /><path d="M320.5 121h10" /><g class="terminal ">
+<path d="M330.5 121h0.0" /><path d="M393.0 121h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="330.5" y="110"></rect><text x="361.75" y="125">UNTIL</text></g><path d="M393.0 121h10" /><path d="M403.0 121h10" /><g class="non-terminal ">
+<path d="M413.0 121h0.0" /><path d="M475.5 121h0.0" /><rect height="22" width="62.5" x="413" y="110"></rect><text x="444.25" y="125">block</text></g><path d="M475.5 121h10" /><path d="M485.5 121h10" /><g class="non-terminal ">
+<path d="M495.5 121h0.0" /><path d="M592.0 121h0.0" /><rect height="22" width="96.5" x="495.5" y="110"></rect><text x="543.75" y="125">compblock</text></g></g><path d="M780.0 121a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v100a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 151h0.0" /><path d="M780.0 151h0.0" /><g class="non-terminal ">
+<path d="M60.0 151h0.0" /><path d="M122.5 151h0.0" /><rect height="22" width="62.5" x="60" y="140"></rect><text x="91.25" y="155">label</text></g><path d="M122.5 151h10" /><path d="M132.5 151h10" /><g class="terminal ">
+<path d="M142.5 151h0.0" /><path d="M188.0 151h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="142.5" y="140"></rect><text x="165.25" y="155">FOR</text></g><path d="M188.0 151h10" /><path d="M198.0 151h10" /><g class="terminal ">
+<path d="M208.0 151h0.0" /><path d="M253.5 151h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="208" y="140"></rect><text x="230.75" y="155">&apos;(&apos;</text></g><path d="M253.5 151h10" /><path d="M263.5 151h10" /><g class="non-terminal ">
+<path d="M273.5 151h0.0" /><path d="M336.0 151h0.0" /><rect height="22" width="62.5" x="273.5" y="140"></rect><text x="304.75" y="155">nexpr</text></g><path d="M336.0 151h10" /><path d="M346.0 151h10" /><g class="terminal ">
+<path d="M356.0 151h0.0" /><path d="M401.5 151h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="356" y="140"></rect><text x="378.75" y="155">&apos;;&apos;</text></g><path d="M401.5 151h10" /><path d="M411.5 151h10" /><g class="non-terminal ">
+<path d="M421.5 151h0.0" /><path d="M484.0 151h0.0" /><rect height="22" width="62.5" x="421.5" y="140"></rect><text x="452.75" y="155">texpr</text></g><path d="M484.0 151h10" /><path d="M494.0 151h10" /><g class="terminal ">
+<path d="M504.0 151h0.0" /><path d="M549.5 151h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="504" y="140"></rect><text x="526.75" y="155">&apos;;&apos;</text></g><path d="M549.5 151h10" /><path d="M559.5 151h10" /><g class="non-terminal ">
+<path d="M569.5 151h0.0" /><path d="M632.0 151h0.0" /><rect height="22" width="62.5" x="569.5" y="140"></rect><text x="600.75" y="155">nexpr</text></g><path d="M632.0 151h10" /><path d="M642.0 151h10" /><g class="terminal ">
+<path d="M652.0 151h0.0" /><path d="M697.5 151h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="652" y="140"></rect><text x="674.75" y="155">&apos;)&apos;</text></g><path d="M697.5 151h10" /><path d="M707.5 151h10" /><g class="non-terminal ">
+<path d="M717.5 151h0.0" /><path d="M780.0 151h0.0" /><rect height="22" width="62.5" x="717.5" y="140"></rect><text x="748.75" y="155">block</text></g></g><path d="M780.0 151a10 10 0 0 0 10 -10v-100a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v130a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 181h270.5" /><path d="M509.5 181h270.5" /><g class="non-terminal ">
+<path d="M330.5 181h0.0" /><path d="M393.0 181h0.0" /><rect height="22" width="62.5" x="330.5" y="170"></rect><text x="361.75" y="185">label</text></g><path d="M393.0 181h10" /><path d="M403.0 181h10" /><g class="non-terminal ">
+<path d="M413.0 181h0.0" /><path d="M509.5 181h0.0" /><rect height="22" width="96.5" x="413" y="170"></rect><text x="461.25" y="185">compblock</text></g></g><path d="M780.0 181a10 10 0 0 0 10 -10v-130a10 10 0 0 1 10 -10" /></g><path d="M 800.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">nexpr</h2><svg class="railroad-diagram" height="81" viewBox="0 0 191.0 81" width="191.0">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 20v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 30h0.0" /><path d="M151.0 30h0.0" /><path d="M40.0 30h20" /><g>
+<path d="M60.0 30h71.0" /></g><path d="M131.0 30h20" /><path d="M40.0 30a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 50h0.0" /><path d="M131.0 50h0.0" /><g class="non-terminal ">
+<path d="M60.0 50h0.0" /><path d="M131.0 50h0.0" /><rect height="22" width="71" x="60" y="39"></rect><text x="95.5" y="54">sideff</text></g></g><path d="M131.0 50a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><path d="M 151.0 30 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">texpr</h2><svg class="railroad-diagram" height="81" viewBox="0 0 174.0 81" width="174.0">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 20v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 30h0.0" /><path d="M134.0 30h0.0" /><path d="M40.0 30h20" /><g>
+<path d="M60.0 30h54.0" /></g><path d="M114.0 30h20" /><path d="M40.0 30a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 50h0.0" /><path d="M114.0 50h0.0" /><g class="non-terminal ">
+<path d="M60.0 50h0.0" /><path d="M114.0 50h0.0" /><rect height="22" width="54" x="60" y="39"></rect><text x="87" y="54">expr</text></g></g><path d="M114.0 50a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><path d="M 134.0 30 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">label</h2><svg class="railroad-diagram" height="81" viewBox="0 0 239.5 81" width="239.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 20v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 30h0.0" /><path d="M199.5 30h0.0" /><path d="M40.0 30h20" /><g>
+<path d="M60.0 30h119.5" /></g><path d="M179.5 30h20" /><path d="M40.0 30a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 50h0.0" /><path d="M179.5 50h0.0" /><g class="terminal ">
+<path d="M60.0 50h0.0" /><path d="M114.0 50h0.0" /><rect height="22" rx="10" ry="10" width="54" x="60" y="39"></rect><text x="87" y="54">WORD</text></g><path d="M114.0 50h10" /><path d="M124.0 50h10" /><g class="terminal ">
+<path d="M134.0 50h0.0" /><path d="M179.5 50h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="134" y="39"></rect><text x="156.75" y="54">&apos;:&apos;</text></g></g><path d="M179.5 50a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10" /></g><path d="M 199.5 30 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">loopmod</h2><svg class="railroad-diagram" height="92" viewBox="0 0 256.5 92" width="256.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M216.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h0.0" /><path d="M196.5 31h0.0" /><g class="terminal ">
+<path d="M60.0 31h0.0" /><path d="M122.5 31h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="60" y="20"></rect><text x="91.25" y="35">WHILE</text></g><path d="M122.5 31h10" /><path d="M132.5 31h10" /><g class="non-terminal ">
+<path d="M142.5 31h0.0" /><path d="M196.5 31h0.0" /><rect height="22" width="54" x="142.5" y="20"></rect><text x="169.5" y="35">expr</text></g></g><path d="M196.5 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h0.0" /><path d="M196.5 61h0.0" /><g class="terminal ">
+<path d="M60.0 61h0.0" /><path d="M122.5 61h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="60" y="50"></rect><text x="91.25" y="65">UNTIL</text></g><path d="M122.5 61h10" /><path d="M132.5 61h10" /><g class="non-terminal ">
+<path d="M142.5 61h0.0" /><path d="M196.5 61h0.0" /><rect height="22" width="54" x="142.5" y="50"></rect><text x="169.5" y="65">expr</text></g></g><path d="M196.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /></g><path d="M 216.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">condmod</h2><svg class="railroad-diagram" height="92" viewBox="0 0 265.0 92" width="265.0">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M225.0 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h17.0" /><path d="M188.0 31h17.0" /><g class="terminal ">
+<path d="M77.0 31h0.0" /><path d="M114.0 31h0.0" /><rect height="22" rx="10" ry="10" width="37" x="77" y="20"></rect><text x="95.5" y="35">IF</text></g><path d="M114.0 31h10" /><path d="M124.0 31h10" /><g class="non-terminal ">
+<path d="M134.0 31h0.0" /><path d="M188.0 31h0.0" /><rect height="22" width="54" x="134" y="20"></rect><text x="161" y="35">expr</text></g></g><path d="M205.0 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h0.0" /><path d="M205.0 61h0.0" /><g class="terminal ">
+<path d="M60.0 61h0.0" /><path d="M131.0 61h0.0" /><rect height="22" rx="10" ry="10" width="71" x="60" y="50"></rect><text x="95.5" y="65">UNLESS</text></g><path d="M131.0 61h10" /><path d="M141.0 61h10" /><g class="non-terminal ">
+<path d="M151.0 61h0.0" /><path d="M205.0 61h0.0" /><rect height="22" width="54" x="151" y="50"></rect><text x="178" y="65">expr</text></g></g><path d="M205.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /></g><path d="M 225.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">decl</h2><svg class="railroad-diagram" height="92" viewBox="0 0 199.5 92" width="199.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M159.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h4.25" /><path d="M135.25 31h4.25" /><g class="non-terminal ">
+<path d="M64.25 31h0.0" /><path d="M135.25 31h0.0" /><rect height="22" width="71" x="64.25" y="20"></rect><text x="99.75" y="35">format</text></g></g><path d="M139.5 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h0.0" /><path d="M139.5 61h0.0" /><g class="non-terminal ">
+<path d="M60.0 61h0.0" /><path d="M139.5 61h0.0" /><rect height="22" width="79.5" x="60" y="50"></rect><text x="99.75" y="65">subrout</text></g></g><path d="M139.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /></g><path d="M 159.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">format</h2><svg class="railroad-diagram" height="92" viewBox="0 0 504.0 92" width="504.0">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M464.0 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h0.0" /><path d="M444.0 31h0.0" /><g class="terminal ">
+<path d="M60.0 31h0.0" /><path d="M131.0 31h0.0" /><rect height="22" rx="10" ry="10" width="71" x="60" y="20"></rect><text x="95.5" y="35">FORMAT</text></g><path d="M131.0 31h10" /><path d="M141.0 31h10" /><g class="terminal ">
+<path d="M151.0 31h0.0" /><path d="M205.0 31h0.0" /><rect height="22" rx="10" ry="10" width="54" x="151" y="20"></rect><text x="178" y="35">WORD</text></g><path d="M205.0 31h10" /><path d="M215.0 31h10" /><g class="terminal ">
+<path d="M225.0 31h0.0" /><path d="M270.5 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="225" y="20"></rect><text x="247.75" y="35">&apos;=&apos;</text></g><path d="M270.5 31h10" /><path d="M280.5 31h10" /><g class="terminal ">
+<path d="M290.5 31h0.0" /><path d="M378.5 31h0.0" /><rect height="22" rx="10" ry="10" width="88" x="290.5" y="20"></rect><text x="334.5" y="35">FORMLIST</text></g><path d="M378.5 31h10" /><path d="M388.5 31h10" /><g class="terminal ">
+<path d="M398.5 31h0.0" /><path d="M444.0 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="398.5" y="20"></rect><text x="421.25" y="35">&apos;.&apos;</text></g></g><path d="M444.0 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h37.0" /><path d="M407.0 61h37.0" /><g class="terminal ">
+<path d="M97.0 61h0.0" /><path d="M168.0 61h0.0" /><rect height="22" rx="10" ry="10" width="71" x="97" y="50"></rect><text x="132.5" y="65">FORMAT</text></g><path d="M168.0 61h10" /><path d="M178.0 61h10" /><g class="terminal ">
+<path d="M188.0 61h0.0" /><path d="M233.5 61h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="188" y="50"></rect><text x="210.75" y="65">&apos;=&apos;</text></g><path d="M233.5 61h10" /><path d="M243.5 61h10" /><g class="terminal ">
+<path d="M253.5 61h0.0" /><path d="M341.5 61h0.0" /><rect height="22" rx="10" ry="10" width="88" x="253.5" y="50"></rect><text x="297.5" y="65">FORMLIST</text></g><path d="M341.5 61h10" /><path d="M351.5 61h10" /><g class="terminal ">
+<path d="M361.5 61h0.0" /><path d="M407.0 61h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="361.5" y="50"></rect><text x="384.25" y="65">&apos;.&apos;</text></g></g><path d="M444.0 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /></g><path d="M 464.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">subrout</h2><svg class="railroad-diagram" height="62" viewBox="0 0 322.0 62" width="322.0">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M282.0 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h0.0" /><path d="M262.0 31h0.0" /><g class="terminal ">
+<path d="M60.0 31h0.0" /><path d="M105.5 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="60" y="20"></rect><text x="82.75" y="35">SUB</text></g><path d="M105.5 31h10" /><path d="M115.5 31h10" /><g class="terminal ">
+<path d="M125.5 31h0.0" /><path d="M179.5 31h0.0" /><rect height="22" rx="10" ry="10" width="54" x="125.5" y="20"></rect><text x="152.5" y="35">WORD</text></g><path d="M179.5 31h10" /><path d="M189.5 31h10" /><g class="non-terminal ">
+<path d="M199.5 31h0.0" /><path d="M262.0 31h0.0" /><rect height="22" width="62.5" x="199.5" y="20"></rect><text x="230.75" y="35">block</text></g></g><path d="M262.0 31h20" /></g><path d="M 282.0 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">expr</h2><svg class="railroad-diagram" height="92" viewBox="0 0 182.5 92" width="182.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M142.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h0.0" /><path d="M122.5 31h0.0" /><g class="non-terminal ">
+<path d="M60.0 31h0.0" /><path d="M122.5 31h0.0" /><rect height="22" width="62.5" x="60" y="20"></rect><text x="91.25" y="35">print</text></g></g><path d="M122.5 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h0.0" /><path d="M122.5 61h0.0" /><g class="non-terminal ">
+<path d="M60.0 61h0.0" /><path d="M122.5 61h0.0" /><rect height="22" width="62.5" x="60" y="50"></rect><text x="91.25" y="65">cexpr</text></g></g><path d="M122.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /></g><path d="M 142.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">cexpr</h2><svg class="railroad-diagram" height="92" viewBox="0 0 330.5 92" width="330.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M290.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h0.0" /><path d="M270.5 31h0.0" /><g class="non-terminal ">
+<path d="M60.0 31h0.0" /><path d="M122.5 31h0.0" /><rect height="22" width="62.5" x="60" y="20"></rect><text x="91.25" y="35">sexpr</text></g><path d="M122.5 31h10" /><path d="M132.5 31h10" /><g class="terminal ">
+<path d="M142.5 31h0.0" /><path d="M188.0 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="142.5" y="20"></rect><text x="165.25" y="35">&apos;,&apos;</text></g><path d="M188.0 31h10" /><path d="M198.0 31h10" /><g class="non-terminal ">
+<path d="M208.0 31h0.0" /><path d="M270.5 31h0.0" /><rect height="22" width="62.5" x="208" y="20"></rect><text x="239.25" y="35">cexpr</text></g></g><path d="M270.5 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h74.0" /><path d="M196.5 61h74.0" /><g class="non-terminal ">
+<path d="M134.0 61h0.0" /><path d="M196.5 61h0.0" /><rect height="22" width="62.5" x="134" y="50"></rect><text x="165.25" y="65">sexpr</text></g></g><path d="M270.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /></g><path d="M 290.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">sexpr</h2><svg class="railroad-diagram" height="1472" viewBox="0 0 478.5 1472" width="478.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M438.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h74.0" /><path d="M344.5 31h74.0" /><g class="non-terminal ">
+<path d="M134.0 31h0.0" /><path d="M196.5 31h0.0" /><rect height="22" width="62.5" x="134" y="20"></rect><text x="165.25" y="35">sexpr</text></g><path d="M196.5 31h10" /><path d="M206.5 31h10" /><g class="terminal ">
+<path d="M216.5 31h0.0" /><path d="M262.0 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="20"></rect><text x="239.25" y="35">&apos;=&apos;</text></g><path d="M262.0 31h10" /><path d="M272.0 31h10" /><g class="non-terminal ">
+<path d="M282.0 31h0.0" /><path d="M344.5 31h0.0" /><rect height="22" width="62.5" x="282" y="20"></rect><text x="313.25" y="35">sexpr</text></g></g><path d="M418.5 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h41.25" /><path d="M377.25 61h41.25" /><g class="non-terminal ">
+<path d="M101.25 61h0.0" /><path d="M163.75 61h0.0" /><rect height="22" width="62.5" x="101.25" y="50"></rect><text x="132.5" y="65">sexpr</text></g><path d="M163.75 61h10" /><path d="M173.75 61h10" /><g class="terminal ">
+<path d="M183.75 61h0.0" /><path d="M229.25 61h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="183.75" y="50"></rect><text x="206.5" y="65">&apos;*&apos;</text></g><path d="M229.25 61h10" /><path d="M239.25 61h10" /><g class="terminal ">
+<path d="M249.25 61h0.0" /><path d="M294.75 61h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="249.25" y="50"></rect><text x="272" y="65">&apos;=&apos;</text></g><path d="M294.75 61h10" /><path d="M304.75 61h10" /><g class="non-terminal ">
+<path d="M314.75 61h0.0" /><path d="M377.25 61h0.0" /><rect height="22" width="62.5" x="314.75" y="50"></rect><text x="346" y="65">sexpr</text></g></g><path d="M418.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 91h41.25" /><path d="M377.25 91h41.25" /><g class="non-terminal ">
+<path d="M101.25 91h0.0" /><path d="M163.75 91h0.0" /><rect height="22" width="62.5" x="101.25" y="80"></rect><text x="132.5" y="95">sexpr</text></g><path d="M163.75 91h10" /><path d="M173.75 91h10" /><g class="terminal ">
+<path d="M183.75 91h0.0" /><path d="M229.25 91h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="183.75" y="80"></rect><text x="206.5" y="95">&apos;/&apos;</text></g><path d="M229.25 91h10" /><path d="M239.25 91h10" /><g class="terminal ">
+<path d="M249.25 91h0.0" /><path d="M294.75 91h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="249.25" y="80"></rect><text x="272" y="95">&apos;=&apos;</text></g><path d="M294.75 91h10" /><path d="M304.75 91h10" /><g class="non-terminal ">
+<path d="M314.75 91h0.0" /><path d="M377.25 91h0.0" /><rect height="22" width="62.5" x="314.75" y="80"></rect><text x="346" y="95">sexpr</text></g></g><path d="M418.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 121h41.25" /><path d="M377.25 121h41.25" /><g class="non-terminal ">
+<path d="M101.25 121h0.0" /><path d="M163.75 121h0.0" /><rect height="22" width="62.5" x="101.25" y="110"></rect><text x="132.5" y="125">sexpr</text></g><path d="M163.75 121h10" /><path d="M173.75 121h10" /><g class="terminal ">
+<path d="M183.75 121h0.0" /><path d="M229.25 121h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="183.75" y="110"></rect><text x="206.5" y="125">&apos;%&apos;</text></g><path d="M229.25 121h10" /><path d="M239.25 121h10" /><g class="terminal ">
+<path d="M249.25 121h0.0" /><path d="M294.75 121h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="249.25" y="110"></rect><text x="272" y="125">&apos;=&apos;</text></g><path d="M294.75 121h10" /><path d="M304.75 121h10" /><g class="non-terminal ">
+<path d="M314.75 121h0.0" /><path d="M377.25 121h0.0" /><rect height="22" width="62.5" x="314.75" y="110"></rect><text x="346" y="125">sexpr</text></g></g><path d="M418.5 121a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v100a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 151h41.25" /><path d="M377.25 151h41.25" /><g class="non-terminal ">
+<path d="M101.25 151h0.0" /><path d="M163.75 151h0.0" /><rect height="22" width="62.5" x="101.25" y="140"></rect><text x="132.5" y="155">sexpr</text></g><path d="M163.75 151h10" /><path d="M173.75 151h10" /><g class="terminal ">
+<path d="M183.75 151h0.0" /><path d="M229.25 151h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="183.75" y="140"></rect><text x="206.5" y="155">&apos;x&apos;</text></g><path d="M229.25 151h10" /><path d="M239.25 151h10" /><g class="terminal ">
+<path d="M249.25 151h0.0" /><path d="M294.75 151h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="249.25" y="140"></rect><text x="272" y="155">&apos;=&apos;</text></g><path d="M294.75 151h10" /><path d="M304.75 151h10" /><g class="non-terminal ">
+<path d="M314.75 151h0.0" /><path d="M377.25 151h0.0" /><rect height="22" width="62.5" x="314.75" y="140"></rect><text x="346" y="155">sexpr</text></g></g><path d="M418.5 151a10 10 0 0 0 10 -10v-100a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v130a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 181h41.25" /><path d="M377.25 181h41.25" /><g class="non-terminal ">
+<path d="M101.25 181h0.0" /><path d="M163.75 181h0.0" /><rect height="22" width="62.5" x="101.25" y="170"></rect><text x="132.5" y="185">sexpr</text></g><path d="M163.75 181h10" /><path d="M173.75 181h10" /><g class="terminal ">
+<path d="M183.75 181h0.0" /><path d="M229.25 181h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="183.75" y="170"></rect><text x="206.5" y="185">&apos;+&apos;</text></g><path d="M229.25 181h10" /><path d="M239.25 181h10" /><g class="terminal ">
+<path d="M249.25 181h0.0" /><path d="M294.75 181h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="249.25" y="170"></rect><text x="272" y="185">&apos;=&apos;</text></g><path d="M294.75 181h10" /><path d="M304.75 181h10" /><g class="non-terminal ">
+<path d="M314.75 181h0.0" /><path d="M377.25 181h0.0" /><rect height="22" width="62.5" x="314.75" y="170"></rect><text x="346" y="185">sexpr</text></g></g><path d="M418.5 181a10 10 0 0 0 10 -10v-130a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v160a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 211h41.25" /><path d="M377.25 211h41.25" /><g class="non-terminal ">
+<path d="M101.25 211h0.0" /><path d="M163.75 211h0.0" /><rect height="22" width="62.5" x="101.25" y="200"></rect><text x="132.5" y="215">sexpr</text></g><path d="M163.75 211h10" /><path d="M173.75 211h10" /><g class="terminal ">
+<path d="M183.75 211h0.0" /><path d="M229.25 211h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="183.75" y="200"></rect><text x="206.5" y="215">&apos;-&apos;</text></g><path d="M229.25 211h10" /><path d="M239.25 211h10" /><g class="terminal ">
+<path d="M249.25 211h0.0" /><path d="M294.75 211h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="249.25" y="200"></rect><text x="272" y="215">&apos;=&apos;</text></g><path d="M294.75 211h10" /><path d="M304.75 211h10" /><g class="non-terminal ">
+<path d="M314.75 211h0.0" /><path d="M377.25 211h0.0" /><rect height="22" width="62.5" x="314.75" y="200"></rect><text x="346" y="215">sexpr</text></g></g><path d="M418.5 211a10 10 0 0 0 10 -10v-160a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v190a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 241h45.5" /><path d="M373.0 241h45.5" /><g class="non-terminal ">
+<path d="M105.5 241h0.0" /><path d="M168.0 241h0.0" /><rect height="22" width="62.5" x="105.5" y="230"></rect><text x="136.75" y="245">sexpr</text></g><path d="M168.0 241h10" /><path d="M178.0 241h10" /><g class="terminal ">
+<path d="M188.0 241h0.0" /><path d="M225.0 241h0.0" /><rect height="22" rx="10" ry="10" width="37" x="188" y="230"></rect><text x="206.5" y="245">LS</text></g><path d="M225.0 241h10" /><path d="M235.0 241h10" /><g class="terminal ">
+<path d="M245.0 241h0.0" /><path d="M290.5 241h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="245" y="230"></rect><text x="267.75" y="245">&apos;=&apos;</text></g><path d="M290.5 241h10" /><path d="M300.5 241h10" /><g class="non-terminal ">
+<path d="M310.5 241h0.0" /><path d="M373.0 241h0.0" /><rect height="22" width="62.5" x="310.5" y="230"></rect><text x="341.75" y="245">sexpr</text></g></g><path d="M418.5 241a10 10 0 0 0 10 -10v-190a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v220a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 271h45.5" /><path d="M373.0 271h45.5" /><g class="non-terminal ">
+<path d="M105.5 271h0.0" /><path d="M168.0 271h0.0" /><rect height="22" width="62.5" x="105.5" y="260"></rect><text x="136.75" y="275">sexpr</text></g><path d="M168.0 271h10" /><path d="M178.0 271h10" /><g class="terminal ">
+<path d="M188.0 271h0.0" /><path d="M225.0 271h0.0" /><rect height="22" rx="10" ry="10" width="37" x="188" y="260"></rect><text x="206.5" y="275">RS</text></g><path d="M225.0 271h10" /><path d="M235.0 271h10" /><g class="terminal ">
+<path d="M245.0 271h0.0" /><path d="M290.5 271h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="245" y="260"></rect><text x="267.75" y="275">&apos;=&apos;</text></g><path d="M290.5 271h10" /><path d="M300.5 271h10" /><g class="non-terminal ">
+<path d="M310.5 271h0.0" /><path d="M373.0 271h0.0" /><rect height="22" width="62.5" x="310.5" y="260"></rect><text x="341.75" y="275">sexpr</text></g></g><path d="M418.5 271a10 10 0 0 0 10 -10v-220a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v250a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 301h41.25" /><path d="M377.25 301h41.25" /><g class="non-terminal ">
+<path d="M101.25 301h0.0" /><path d="M163.75 301h0.0" /><rect height="22" width="62.5" x="101.25" y="290"></rect><text x="132.5" y="305">sexpr</text></g><path d="M163.75 301h10" /><path d="M173.75 301h10" /><g class="terminal ">
+<path d="M183.75 301h0.0" /><path d="M229.25 301h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="183.75" y="290"></rect><text x="206.5" y="305">&apos;&amp;&apos;</text></g><path d="M229.25 301h10" /><path d="M239.25 301h10" /><g class="terminal ">
+<path d="M249.25 301h0.0" /><path d="M294.75 301h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="249.25" y="290"></rect><text x="272" y="305">&apos;=&apos;</text></g><path d="M294.75 301h10" /><path d="M304.75 301h10" /><g class="non-terminal ">
+<path d="M314.75 301h0.0" /><path d="M377.25 301h0.0" /><rect height="22" width="62.5" x="314.75" y="290"></rect><text x="346" y="305">sexpr</text></g></g><path d="M418.5 301a10 10 0 0 0 10 -10v-250a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v280a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 331h41.25" /><path d="M377.25 331h41.25" /><g class="non-terminal ">
+<path d="M101.25 331h0.0" /><path d="M163.75 331h0.0" /><rect height="22" width="62.5" x="101.25" y="320"></rect><text x="132.5" y="335">sexpr</text></g><path d="M163.75 331h10" /><path d="M173.75 331h10" /><g class="terminal ">
+<path d="M183.75 331h0.0" /><path d="M229.25 331h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="183.75" y="320"></rect><text x="206.5" y="335">&apos;^&apos;</text></g><path d="M229.25 331h10" /><path d="M239.25 331h10" /><g class="terminal ">
+<path d="M249.25 331h0.0" /><path d="M294.75 331h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="249.25" y="320"></rect><text x="272" y="335">&apos;=&apos;</text></g><path d="M294.75 331h10" /><path d="M304.75 331h10" /><g class="non-terminal ">
+<path d="M314.75 331h0.0" /><path d="M377.25 331h0.0" /><rect height="22" width="62.5" x="314.75" y="320"></rect><text x="346" y="335">sexpr</text></g></g><path d="M418.5 331a10 10 0 0 0 10 -10v-280a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v310a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 361h41.25" /><path d="M377.25 361h41.25" /><g class="non-terminal ">
+<path d="M101.25 361h0.0" /><path d="M163.75 361h0.0" /><rect height="22" width="62.5" x="101.25" y="350"></rect><text x="132.5" y="365">sexpr</text></g><path d="M163.75 361h10" /><path d="M173.75 361h10" /><g class="terminal ">
+<path d="M183.75 361h0.0" /><path d="M229.25 361h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="183.75" y="350"></rect><text x="206.5" y="365">&apos;|&apos;</text></g><path d="M229.25 361h10" /><path d="M239.25 361h10" /><g class="terminal ">
+<path d="M249.25 361h0.0" /><path d="M294.75 361h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="249.25" y="350"></rect><text x="272" y="365">&apos;=&apos;</text></g><path d="M294.75 361h10" /><path d="M304.75 361h10" /><g class="non-terminal ">
+<path d="M314.75 361h0.0" /><path d="M377.25 361h0.0" /><rect height="22" width="62.5" x="314.75" y="350"></rect><text x="346" y="365">sexpr</text></g></g><path d="M418.5 361a10 10 0 0 0 10 -10v-310a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v340a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 391h41.25" /><path d="M377.25 391h41.25" /><g class="non-terminal ">
+<path d="M101.25 391h0.0" /><path d="M163.75 391h0.0" /><rect height="22" width="62.5" x="101.25" y="380"></rect><text x="132.5" y="395">sexpr</text></g><path d="M163.75 391h10" /><path d="M173.75 391h10" /><g class="terminal ">
+<path d="M183.75 391h0.0" /><path d="M229.25 391h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="183.75" y="380"></rect><text x="206.5" y="395">&apos;.&apos;</text></g><path d="M229.25 391h10" /><path d="M239.25 391h10" /><g class="terminal ">
+<path d="M249.25 391h0.0" /><path d="M294.75 391h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="249.25" y="380"></rect><text x="272" y="395">&apos;=&apos;</text></g><path d="M294.75 391h10" /><path d="M304.75 391h10" /><g class="non-terminal ">
+<path d="M314.75 391h0.0" /><path d="M377.25 391h0.0" /><rect height="22" width="62.5" x="314.75" y="380"></rect><text x="346" y="395">sexpr</text></g></g><path d="M418.5 391a10 10 0 0 0 10 -10v-340a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v370a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 421h74.0" /><path d="M344.5 421h74.0" /><g class="non-terminal ">
+<path d="M134.0 421h0.0" /><path d="M196.5 421h0.0" /><rect height="22" width="62.5" x="134" y="410"></rect><text x="165.25" y="425">sexpr</text></g><path d="M196.5 421h10" /><path d="M206.5 421h10" /><g class="terminal ">
+<path d="M216.5 421h0.0" /><path d="M262.0 421h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="410"></rect><text x="239.25" y="425">&apos;*&apos;</text></g><path d="M262.0 421h10" /><path d="M272.0 421h10" /><g class="non-terminal ">
+<path d="M282.0 421h0.0" /><path d="M344.5 421h0.0" /><rect height="22" width="62.5" x="282" y="410"></rect><text x="313.25" y="425">sexpr</text></g></g><path d="M418.5 421a10 10 0 0 0 10 -10v-370a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v400a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 451h74.0" /><path d="M344.5 451h74.0" /><g class="non-terminal ">
+<path d="M134.0 451h0.0" /><path d="M196.5 451h0.0" /><rect height="22" width="62.5" x="134" y="440"></rect><text x="165.25" y="455">sexpr</text></g><path d="M196.5 451h10" /><path d="M206.5 451h10" /><g class="terminal ">
+<path d="M216.5 451h0.0" /><path d="M262.0 451h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="440"></rect><text x="239.25" y="455">&apos;/&apos;</text></g><path d="M262.0 451h10" /><path d="M272.0 451h10" /><g class="non-terminal ">
+<path d="M282.0 451h0.0" /><path d="M344.5 451h0.0" /><rect height="22" width="62.5" x="282" y="440"></rect><text x="313.25" y="455">sexpr</text></g></g><path d="M418.5 451a10 10 0 0 0 10 -10v-400a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v430a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 481h74.0" /><path d="M344.5 481h74.0" /><g class="non-terminal ">
+<path d="M134.0 481h0.0" /><path d="M196.5 481h0.0" /><rect height="22" width="62.5" x="134" y="470"></rect><text x="165.25" y="485">sexpr</text></g><path d="M196.5 481h10" /><path d="M206.5 481h10" /><g class="terminal ">
+<path d="M216.5 481h0.0" /><path d="M262.0 481h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="470"></rect><text x="239.25" y="485">&apos;%&apos;</text></g><path d="M262.0 481h10" /><path d="M272.0 481h10" /><g class="non-terminal ">
+<path d="M282.0 481h0.0" /><path d="M344.5 481h0.0" /><rect height="22" width="62.5" x="282" y="470"></rect><text x="313.25" y="485">sexpr</text></g></g><path d="M418.5 481a10 10 0 0 0 10 -10v-430a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v460a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 511h74.0" /><path d="M344.5 511h74.0" /><g class="non-terminal ">
+<path d="M134.0 511h0.0" /><path d="M196.5 511h0.0" /><rect height="22" width="62.5" x="134" y="500"></rect><text x="165.25" y="515">sexpr</text></g><path d="M196.5 511h10" /><path d="M206.5 511h10" /><g class="terminal ">
+<path d="M216.5 511h0.0" /><path d="M262.0 511h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="500"></rect><text x="239.25" y="515">&apos;x&apos;</text></g><path d="M262.0 511h10" /><path d="M272.0 511h10" /><g class="non-terminal ">
+<path d="M282.0 511h0.0" /><path d="M344.5 511h0.0" /><rect height="22" width="62.5" x="282" y="500"></rect><text x="313.25" y="515">sexpr</text></g></g><path d="M418.5 511a10 10 0 0 0 10 -10v-460a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v490a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 541h74.0" /><path d="M344.5 541h74.0" /><g class="non-terminal ">
+<path d="M134.0 541h0.0" /><path d="M196.5 541h0.0" /><rect height="22" width="62.5" x="134" y="530"></rect><text x="165.25" y="545">sexpr</text></g><path d="M196.5 541h10" /><path d="M206.5 541h10" /><g class="terminal ">
+<path d="M216.5 541h0.0" /><path d="M262.0 541h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="530"></rect><text x="239.25" y="545">&apos;+&apos;</text></g><path d="M262.0 541h10" /><path d="M272.0 541h10" /><g class="non-terminal ">
+<path d="M282.0 541h0.0" /><path d="M344.5 541h0.0" /><rect height="22" width="62.5" x="282" y="530"></rect><text x="313.25" y="545">sexpr</text></g></g><path d="M418.5 541a10 10 0 0 0 10 -10v-490a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v520a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 571h74.0" /><path d="M344.5 571h74.0" /><g class="non-terminal ">
+<path d="M134.0 571h0.0" /><path d="M196.5 571h0.0" /><rect height="22" width="62.5" x="134" y="560"></rect><text x="165.25" y="575">sexpr</text></g><path d="M196.5 571h10" /><path d="M206.5 571h10" /><g class="terminal ">
+<path d="M216.5 571h0.0" /><path d="M262.0 571h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="560"></rect><text x="239.25" y="575">&apos;-&apos;</text></g><path d="M262.0 571h10" /><path d="M272.0 571h10" /><g class="non-terminal ">
+<path d="M282.0 571h0.0" /><path d="M344.5 571h0.0" /><rect height="22" width="62.5" x="282" y="560"></rect><text x="313.25" y="575">sexpr</text></g></g><path d="M418.5 571a10 10 0 0 0 10 -10v-520a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v550a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 601h78.25" /><path d="M340.25 601h78.25" /><g class="non-terminal ">
+<path d="M138.25 601h0.0" /><path d="M200.75 601h0.0" /><rect height="22" width="62.5" x="138.25" y="590"></rect><text x="169.5" y="605">sexpr</text></g><path d="M200.75 601h10" /><path d="M210.75 601h10" /><g class="terminal ">
+<path d="M220.75 601h0.0" /><path d="M257.75 601h0.0" /><rect height="22" rx="10" ry="10" width="37" x="220.75" y="590"></rect><text x="239.25" y="605">LS</text></g><path d="M257.75 601h10" /><path d="M267.75 601h10" /><g class="non-terminal ">
+<path d="M277.75 601h0.0" /><path d="M340.25 601h0.0" /><rect height="22" width="62.5" x="277.75" y="590"></rect><text x="309" y="605">sexpr</text></g></g><path d="M418.5 601a10 10 0 0 0 10 -10v-550a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v580a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 631h78.25" /><path d="M340.25 631h78.25" /><g class="non-terminal ">
+<path d="M138.25 631h0.0" /><path d="M200.75 631h0.0" /><rect height="22" width="62.5" x="138.25" y="620"></rect><text x="169.5" y="635">sexpr</text></g><path d="M200.75 631h10" /><path d="M210.75 631h10" /><g class="terminal ">
+<path d="M220.75 631h0.0" /><path d="M257.75 631h0.0" /><rect height="22" rx="10" ry="10" width="37" x="220.75" y="620"></rect><text x="239.25" y="635">RS</text></g><path d="M257.75 631h10" /><path d="M267.75 631h10" /><g class="non-terminal ">
+<path d="M277.75 631h0.0" /><path d="M340.25 631h0.0" /><rect height="22" width="62.5" x="277.75" y="620"></rect><text x="309" y="635">sexpr</text></g></g><path d="M418.5 631a10 10 0 0 0 10 -10v-580a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v610a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 661h74.0" /><path d="M344.5 661h74.0" /><g class="non-terminal ">
+<path d="M134.0 661h0.0" /><path d="M196.5 661h0.0" /><rect height="22" width="62.5" x="134" y="650"></rect><text x="165.25" y="665">sexpr</text></g><path d="M196.5 661h10" /><path d="M206.5 661h10" /><g class="terminal ">
+<path d="M216.5 661h0.0" /><path d="M262.0 661h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="650"></rect><text x="239.25" y="665">&apos;&lt;&apos;</text></g><path d="M262.0 661h10" /><path d="M272.0 661h10" /><g class="non-terminal ">
+<path d="M282.0 661h0.0" /><path d="M344.5 661h0.0" /><rect height="22" width="62.5" x="282" y="650"></rect><text x="313.25" y="665">sexpr</text></g></g><path d="M418.5 661a10 10 0 0 0 10 -10v-610a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v640a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 691h74.0" /><path d="M344.5 691h74.0" /><g class="non-terminal ">
+<path d="M134.0 691h0.0" /><path d="M196.5 691h0.0" /><rect height="22" width="62.5" x="134" y="680"></rect><text x="165.25" y="695">sexpr</text></g><path d="M196.5 691h10" /><path d="M206.5 691h10" /><g class="terminal ">
+<path d="M216.5 691h0.0" /><path d="M262.0 691h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="680"></rect><text x="239.25" y="695">&apos;>&apos;</text></g><path d="M262.0 691h10" /><path d="M272.0 691h10" /><g class="non-terminal ">
+<path d="M282.0 691h0.0" /><path d="M344.5 691h0.0" /><rect height="22" width="62.5" x="282" y="680"></rect><text x="313.25" y="695">sexpr</text></g></g><path d="M418.5 691a10 10 0 0 0 10 -10v-640a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v670a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 721h78.25" /><path d="M340.25 721h78.25" /><g class="non-terminal ">
+<path d="M138.25 721h0.0" /><path d="M200.75 721h0.0" /><rect height="22" width="62.5" x="138.25" y="710"></rect><text x="169.5" y="725">sexpr</text></g><path d="M200.75 721h10" /><path d="M210.75 721h10" /><g class="terminal ">
+<path d="M220.75 721h0.0" /><path d="M257.75 721h0.0" /><rect height="22" rx="10" ry="10" width="37" x="220.75" y="710"></rect><text x="239.25" y="725">LE</text></g><path d="M257.75 721h10" /><path d="M267.75 721h10" /><g class="non-terminal ">
+<path d="M277.75 721h0.0" /><path d="M340.25 721h0.0" /><rect height="22" width="62.5" x="277.75" y="710"></rect><text x="309" y="725">sexpr</text></g></g><path d="M418.5 721a10 10 0 0 0 10 -10v-670a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v700a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 751h78.25" /><path d="M340.25 751h78.25" /><g class="non-terminal ">
+<path d="M138.25 751h0.0" /><path d="M200.75 751h0.0" /><rect height="22" width="62.5" x="138.25" y="740"></rect><text x="169.5" y="755">sexpr</text></g><path d="M200.75 751h10" /><path d="M210.75 751h10" /><g class="terminal ">
+<path d="M220.75 751h0.0" /><path d="M257.75 751h0.0" /><rect height="22" rx="10" ry="10" width="37" x="220.75" y="740"></rect><text x="239.25" y="755">GE</text></g><path d="M257.75 751h10" /><path d="M267.75 751h10" /><g class="non-terminal ">
+<path d="M277.75 751h0.0" /><path d="M340.25 751h0.0" /><rect height="22" width="62.5" x="277.75" y="740"></rect><text x="309" y="755">sexpr</text></g></g><path d="M418.5 751a10 10 0 0 0 10 -10v-700a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v730a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 781h78.25" /><path d="M340.25 781h78.25" /><g class="non-terminal ">
+<path d="M138.25 781h0.0" /><path d="M200.75 781h0.0" /><rect height="22" width="62.5" x="138.25" y="770"></rect><text x="169.5" y="785">sexpr</text></g><path d="M200.75 781h10" /><path d="M210.75 781h10" /><g class="terminal ">
+<path d="M220.75 781h0.0" /><path d="M257.75 781h0.0" /><rect height="22" rx="10" ry="10" width="37" x="220.75" y="770"></rect><text x="239.25" y="785">EQ</text></g><path d="M257.75 781h10" /><path d="M267.75 781h10" /><g class="non-terminal ">
+<path d="M277.75 781h0.0" /><path d="M340.25 781h0.0" /><rect height="22" width="62.5" x="277.75" y="770"></rect><text x="309" y="785">sexpr</text></g></g><path d="M418.5 781a10 10 0 0 0 10 -10v-730a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v760a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 811h78.25" /><path d="M340.25 811h78.25" /><g class="non-terminal ">
+<path d="M138.25 811h0.0" /><path d="M200.75 811h0.0" /><rect height="22" width="62.5" x="138.25" y="800"></rect><text x="169.5" y="815">sexpr</text></g><path d="M200.75 811h10" /><path d="M210.75 811h10" /><g class="terminal ">
+<path d="M220.75 811h0.0" /><path d="M257.75 811h0.0" /><rect height="22" rx="10" ry="10" width="37" x="220.75" y="800"></rect><text x="239.25" y="815">NE</text></g><path d="M257.75 811h10" /><path d="M267.75 811h10" /><g class="non-terminal ">
+<path d="M277.75 811h0.0" /><path d="M340.25 811h0.0" /><rect height="22" width="62.5" x="277.75" y="800"></rect><text x="309" y="815">sexpr</text></g></g><path d="M418.5 811a10 10 0 0 0 10 -10v-760a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v790a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 841h74.0" /><path d="M344.5 841h74.0" /><g class="non-terminal ">
+<path d="M134.0 841h0.0" /><path d="M196.5 841h0.0" /><rect height="22" width="62.5" x="134" y="830"></rect><text x="165.25" y="845">sexpr</text></g><path d="M196.5 841h10" /><path d="M206.5 841h10" /><g class="terminal ">
+<path d="M216.5 841h0.0" /><path d="M262.0 841h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="830"></rect><text x="239.25" y="845">SLT</text></g><path d="M262.0 841h10" /><path d="M272.0 841h10" /><g class="non-terminal ">
+<path d="M282.0 841h0.0" /><path d="M344.5 841h0.0" /><rect height="22" width="62.5" x="282" y="830"></rect><text x="313.25" y="845">sexpr</text></g></g><path d="M418.5 841a10 10 0 0 0 10 -10v-790a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v820a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 871h74.0" /><path d="M344.5 871h74.0" /><g class="non-terminal ">
+<path d="M134.0 871h0.0" /><path d="M196.5 871h0.0" /><rect height="22" width="62.5" x="134" y="860"></rect><text x="165.25" y="875">sexpr</text></g><path d="M196.5 871h10" /><path d="M206.5 871h10" /><g class="terminal ">
+<path d="M216.5 871h0.0" /><path d="M262.0 871h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="860"></rect><text x="239.25" y="875">SGT</text></g><path d="M262.0 871h10" /><path d="M272.0 871h10" /><g class="non-terminal ">
+<path d="M282.0 871h0.0" /><path d="M344.5 871h0.0" /><rect height="22" width="62.5" x="282" y="860"></rect><text x="313.25" y="875">sexpr</text></g></g><path d="M418.5 871a10 10 0 0 0 10 -10v-820a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v850a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 901h74.0" /><path d="M344.5 901h74.0" /><g class="non-terminal ">
+<path d="M134.0 901h0.0" /><path d="M196.5 901h0.0" /><rect height="22" width="62.5" x="134" y="890"></rect><text x="165.25" y="905">sexpr</text></g><path d="M196.5 901h10" /><path d="M206.5 901h10" /><g class="terminal ">
+<path d="M216.5 901h0.0" /><path d="M262.0 901h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="890"></rect><text x="239.25" y="905">SLE</text></g><path d="M262.0 901h10" /><path d="M272.0 901h10" /><g class="non-terminal ">
+<path d="M282.0 901h0.0" /><path d="M344.5 901h0.0" /><rect height="22" width="62.5" x="282" y="890"></rect><text x="313.25" y="905">sexpr</text></g></g><path d="M418.5 901a10 10 0 0 0 10 -10v-850a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v880a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 931h74.0" /><path d="M344.5 931h74.0" /><g class="non-terminal ">
+<path d="M134.0 931h0.0" /><path d="M196.5 931h0.0" /><rect height="22" width="62.5" x="134" y="920"></rect><text x="165.25" y="935">sexpr</text></g><path d="M196.5 931h10" /><path d="M206.5 931h10" /><g class="terminal ">
+<path d="M216.5 931h0.0" /><path d="M262.0 931h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="920"></rect><text x="239.25" y="935">SGE</text></g><path d="M262.0 931h10" /><path d="M272.0 931h10" /><g class="non-terminal ">
+<path d="M282.0 931h0.0" /><path d="M344.5 931h0.0" /><rect height="22" width="62.5" x="282" y="920"></rect><text x="313.25" y="935">sexpr</text></g></g><path d="M418.5 931a10 10 0 0 0 10 -10v-880a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v910a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 961h74.0" /><path d="M344.5 961h74.0" /><g class="non-terminal ">
+<path d="M134.0 961h0.0" /><path d="M196.5 961h0.0" /><rect height="22" width="62.5" x="134" y="950"></rect><text x="165.25" y="965">sexpr</text></g><path d="M196.5 961h10" /><path d="M206.5 961h10" /><g class="terminal ">
+<path d="M216.5 961h0.0" /><path d="M262.0 961h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="950"></rect><text x="239.25" y="965">SEQ</text></g><path d="M262.0 961h10" /><path d="M272.0 961h10" /><g class="non-terminal ">
+<path d="M282.0 961h0.0" /><path d="M344.5 961h0.0" /><rect height="22" width="62.5" x="282" y="950"></rect><text x="313.25" y="965">sexpr</text></g></g><path d="M418.5 961a10 10 0 0 0 10 -10v-910a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v940a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 991h74.0" /><path d="M344.5 991h74.0" /><g class="non-terminal ">
+<path d="M134.0 991h0.0" /><path d="M196.5 991h0.0" /><rect height="22" width="62.5" x="134" y="980"></rect><text x="165.25" y="995">sexpr</text></g><path d="M196.5 991h10" /><path d="M206.5 991h10" /><g class="terminal ">
+<path d="M216.5 991h0.0" /><path d="M262.0 991h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="980"></rect><text x="239.25" y="995">SNE</text></g><path d="M262.0 991h10" /><path d="M272.0 991h10" /><g class="non-terminal ">
+<path d="M282.0 991h0.0" /><path d="M344.5 991h0.0" /><rect height="22" width="62.5" x="282" y="980"></rect><text x="313.25" y="995">sexpr</text></g></g><path d="M418.5 991a10 10 0 0 0 10 -10v-940a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v970a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1021h74.0" /><path d="M344.5 1021h74.0" /><g class="non-terminal ">
+<path d="M134.0 1021h0.0" /><path d="M196.5 1021h0.0" /><rect height="22" width="62.5" x="134" y="1010"></rect><text x="165.25" y="1025">sexpr</text></g><path d="M196.5 1021h10" /><path d="M206.5 1021h10" /><g class="terminal ">
+<path d="M216.5 1021h0.0" /><path d="M262.0 1021h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="1010"></rect><text x="239.25" y="1025">&apos;&amp;&apos;</text></g><path d="M262.0 1021h10" /><path d="M272.0 1021h10" /><g class="non-terminal ">
+<path d="M282.0 1021h0.0" /><path d="M344.5 1021h0.0" /><rect height="22" width="62.5" x="282" y="1010"></rect><text x="313.25" y="1025">sexpr</text></g></g><path d="M418.5 1021a10 10 0 0 0 10 -10v-970a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1000a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1051h74.0" /><path d="M344.5 1051h74.0" /><g class="non-terminal ">
+<path d="M134.0 1051h0.0" /><path d="M196.5 1051h0.0" /><rect height="22" width="62.5" x="134" y="1040"></rect><text x="165.25" y="1055">sexpr</text></g><path d="M196.5 1051h10" /><path d="M206.5 1051h10" /><g class="terminal ">
+<path d="M216.5 1051h0.0" /><path d="M262.0 1051h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="1040"></rect><text x="239.25" y="1055">&apos;^&apos;</text></g><path d="M262.0 1051h10" /><path d="M272.0 1051h10" /><g class="non-terminal ">
+<path d="M282.0 1051h0.0" /><path d="M344.5 1051h0.0" /><rect height="22" width="62.5" x="282" y="1040"></rect><text x="313.25" y="1055">sexpr</text></g></g><path d="M418.5 1051a10 10 0 0 0 10 -10v-1000a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1030a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1081h74.0" /><path d="M344.5 1081h74.0" /><g class="non-terminal ">
+<path d="M134.0 1081h0.0" /><path d="M196.5 1081h0.0" /><rect height="22" width="62.5" x="134" y="1070"></rect><text x="165.25" y="1085">sexpr</text></g><path d="M196.5 1081h10" /><path d="M206.5 1081h10" /><g class="terminal ">
+<path d="M216.5 1081h0.0" /><path d="M262.0 1081h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="1070"></rect><text x="239.25" y="1085">&apos;|&apos;</text></g><path d="M262.0 1081h10" /><path d="M272.0 1081h10" /><g class="non-terminal ">
+<path d="M282.0 1081h0.0" /><path d="M344.5 1081h0.0" /><rect height="22" width="62.5" x="282" y="1070"></rect><text x="313.25" y="1085">sexpr</text></g></g><path d="M418.5 1081a10 10 0 0 0 10 -10v-1030a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1060a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1111h61.25" /><path d="M357.25 1111h61.25" /><g class="non-terminal ">
+<path d="M121.25 1111h0.0" /><path d="M183.75 1111h0.0" /><rect height="22" width="62.5" x="121.25" y="1100"></rect><text x="152.5" y="1115">sexpr</text></g><path d="M183.75 1111h10" /><path d="M193.75 1111h10" /><g class="terminal ">
+<path d="M203.75 1111h0.0" /><path d="M274.75 1111h0.0" /><rect height="22" rx="10" ry="10" width="71" x="203.75" y="1100"></rect><text x="239.25" y="1115">DOTDOT</text></g><path d="M274.75 1111h10" /><path d="M284.75 1111h10" /><g class="non-terminal ">
+<path d="M294.75 1111h0.0" /><path d="M357.25 1111h0.0" /><rect height="22" width="62.5" x="294.75" y="1100"></rect><text x="326" y="1115">sexpr</text></g></g><path d="M418.5 1111a10 10 0 0 0 10 -10v-1060a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1090a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1141h61.25" /><path d="M357.25 1141h61.25" /><g class="non-terminal ">
+<path d="M121.25 1141h0.0" /><path d="M183.75 1141h0.0" /><rect height="22" width="62.5" x="121.25" y="1130"></rect><text x="152.5" y="1145">sexpr</text></g><path d="M183.75 1141h10" /><path d="M193.75 1141h10" /><g class="terminal ">
+<path d="M203.75 1141h0.0" /><path d="M274.75 1141h0.0" /><rect height="22" rx="10" ry="10" width="71" x="203.75" y="1130"></rect><text x="239.25" y="1145">ANDAND</text></g><path d="M274.75 1141h10" /><path d="M284.75 1141h10" /><g class="non-terminal ">
+<path d="M294.75 1141h0.0" /><path d="M357.25 1141h0.0" /><rect height="22" width="62.5" x="294.75" y="1130"></rect><text x="326" y="1145">sexpr</text></g></g><path d="M418.5 1141a10 10 0 0 0 10 -10v-1090a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1120a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1171h69.75" /><path d="M348.75 1171h69.75" /><g class="non-terminal ">
+<path d="M129.75 1171h0.0" /><path d="M192.25 1171h0.0" /><rect height="22" width="62.5" x="129.75" y="1160"></rect><text x="161" y="1175">sexpr</text></g><path d="M192.25 1171h10" /><path d="M202.25 1171h10" /><g class="terminal ">
+<path d="M212.25 1171h0.0" /><path d="M266.25 1171h0.0" /><rect height="22" rx="10" ry="10" width="54" x="212.25" y="1160"></rect><text x="239.25" y="1175">OROR</text></g><path d="M266.25 1171h10" /><path d="M276.25 1171h10" /><g class="non-terminal ">
+<path d="M286.25 1171h0.0" /><path d="M348.75 1171h0.0" /><rect height="22" width="62.5" x="286.25" y="1160"></rect><text x="317.5" y="1175">sexpr</text></g></g><path d="M418.5 1171a10 10 0 0 0 10 -10v-1120a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1150a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1201h0.0" /><path d="M418.5 1201h0.0" /><g class="non-terminal ">
+<path d="M60.0 1201h0.0" /><path d="M122.5 1201h0.0" /><rect height="22" width="62.5" x="60" y="1190"></rect><text x="91.25" y="1205">sexpr</text></g><path d="M122.5 1201h10" /><path d="M132.5 1201h10" /><g class="terminal ">
+<path d="M142.5 1201h0.0" /><path d="M188.0 1201h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="142.5" y="1190"></rect><text x="165.25" y="1205">&apos;?&apos;</text></g><path d="M188.0 1201h10" /><path d="M198.0 1201h10" /><g class="non-terminal ">
+<path d="M208.0 1201h0.0" /><path d="M270.5 1201h0.0" /><rect height="22" width="62.5" x="208" y="1190"></rect><text x="239.25" y="1205">sexpr</text></g><path d="M270.5 1201h10" /><path d="M280.5 1201h10" /><g class="terminal ">
+<path d="M290.5 1201h0.0" /><path d="M336.0 1201h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="290.5" y="1190"></rect><text x="313.25" y="1205">&apos;:&apos;</text></g><path d="M336.0 1201h10" /><path d="M346.0 1201h10" /><g class="non-terminal ">
+<path d="M356.0 1201h0.0" /><path d="M418.5 1201h0.0" /><rect height="22" width="62.5" x="356" y="1190"></rect><text x="387.25" y="1205">sexpr</text></g></g><path d="M418.5 1201a10 10 0 0 0 10 -10v-1150a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1180a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1231h74.0" /><path d="M344.5 1231h74.0" /><g class="non-terminal ">
+<path d="M134.0 1231h0.0" /><path d="M196.5 1231h0.0" /><rect height="22" width="62.5" x="134" y="1220"></rect><text x="165.25" y="1235">sexpr</text></g><path d="M196.5 1231h10" /><path d="M206.5 1231h10" /><g class="terminal ">
+<path d="M216.5 1231h0.0" /><path d="M262.0 1231h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="1220"></rect><text x="239.25" y="1235">&apos;.&apos;</text></g><path d="M262.0 1231h10" /><path d="M272.0 1231h10" /><g class="non-terminal ">
+<path d="M282.0 1231h0.0" /><path d="M344.5 1231h0.0" /><rect height="22" width="62.5" x="282" y="1220"></rect><text x="313.25" y="1235">sexpr</text></g></g><path d="M418.5 1231a10 10 0 0 0 10 -10v-1180a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1210a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1261h65.5" /><path d="M353.0 1261h65.5" /><g class="non-terminal ">
+<path d="M125.5 1261h0.0" /><path d="M188.0 1261h0.0" /><rect height="22" width="62.5" x="125.5" y="1250"></rect><text x="156.75" y="1265">sexpr</text></g><path d="M188.0 1261h10" /><path d="M198.0 1261h10" /><g class="terminal ">
+<path d="M208.0 1261h0.0" /><path d="M270.5 1261h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="208" y="1250"></rect><text x="239.25" y="1265">MATCH</text></g><path d="M270.5 1261h10" /><path d="M280.5 1261h10" /><g class="non-terminal ">
+<path d="M290.5 1261h0.0" /><path d="M353.0 1261h0.0" /><rect height="22" width="62.5" x="290.5" y="1250"></rect><text x="321.75" y="1265">sexpr</text></g></g><path d="M418.5 1261a10 10 0 0 0 10 -10v-1210a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1240a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1291h61.25" /><path d="M357.25 1291h61.25" /><g class="non-terminal ">
+<path d="M121.25 1291h0.0" /><path d="M183.75 1291h0.0" /><rect height="22" width="62.5" x="121.25" y="1280"></rect><text x="152.5" y="1295">sexpr</text></g><path d="M183.75 1291h10" /><path d="M193.75 1291h10" /><g class="terminal ">
+<path d="M203.75 1291h0.0" /><path d="M274.75 1291h0.0" /><rect height="22" rx="10" ry="10" width="71" x="203.75" y="1280"></rect><text x="239.25" y="1295">NMATCH</text></g><path d="M274.75 1291h10" /><path d="M284.75 1291h10" /><g class="non-terminal ">
+<path d="M294.75 1291h0.0" /><path d="M357.25 1291h0.0" /><rect height="22" width="62.5" x="294.75" y="1280"></rect><text x="326" y="1295">sexpr</text></g></g><path d="M418.5 1291a10 10 0 0 0 10 -10v-1240a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1270a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1321h119.5" /><path d="M299.0 1321h119.5" /><g class="non-terminal ">
+<path d="M179.5 1321h0.0" /><path d="M233.5 1321h0.0" /><rect height="22" width="54" x="179.5" y="1310"></rect><text x="206.5" y="1325">term</text></g><path d="M233.5 1321h10" /><path d="M243.5 1321h10" /><g class="terminal ">
+<path d="M253.5 1321h0.0" /><path d="M299.0 1321h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="253.5" y="1310"></rect><text x="276.25" y="1325">INC</text></g></g><path d="M418.5 1321a10 10 0 0 0 10 -10v-1270a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1300a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1351h119.5" /><path d="M299.0 1351h119.5" /><g class="non-terminal ">
+<path d="M179.5 1351h0.0" /><path d="M233.5 1351h0.0" /><rect height="22" width="54" x="179.5" y="1340"></rect><text x="206.5" y="1355">term</text></g><path d="M233.5 1351h10" /><path d="M243.5 1351h10" /><g class="terminal ">
+<path d="M253.5 1351h0.0" /><path d="M299.0 1351h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="253.5" y="1340"></rect><text x="276.25" y="1355">DEC</text></g></g><path d="M418.5 1351a10 10 0 0 0 10 -10v-1300a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1330a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1381h119.5" /><path d="M299.0 1381h119.5" /><g class="terminal ">
+<path d="M179.5 1381h0.0" /><path d="M225.0 1381h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="179.5" y="1370"></rect><text x="202.25" y="1385">INC</text></g><path d="M225.0 1381h10" /><path d="M235.0 1381h10" /><g class="non-terminal ">
+<path d="M245.0 1381h0.0" /><path d="M299.0 1381h0.0" /><rect height="22" width="54" x="245" y="1370"></rect><text x="272" y="1385">term</text></g></g><path d="M418.5 1381a10 10 0 0 0 10 -10v-1330a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1360a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1411h119.5" /><path d="M299.0 1411h119.5" /><g class="terminal ">
+<path d="M179.5 1411h0.0" /><path d="M225.0 1411h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="179.5" y="1400"></rect><text x="202.25" y="1415">DEC</text></g><path d="M225.0 1411h10" /><path d="M235.0 1411h10" /><g class="non-terminal ">
+<path d="M245.0 1411h0.0" /><path d="M299.0 1411h0.0" /><rect height="22" width="54" x="245" y="1400"></rect><text x="272" y="1415">term</text></g></g><path d="M418.5 1411a10 10 0 0 0 10 -10v-1360a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1390a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1441h152.25" /><path d="M266.25 1441h152.25" /><g class="non-terminal ">
+<path d="M212.25 1441h0.0" /><path d="M266.25 1441h0.0" /><rect height="22" width="54" x="212.25" y="1430"></rect><text x="239.25" y="1445">term</text></g></g><path d="M418.5 1441a10 10 0 0 0 10 -10v-1390a10 10 0 0 1 10 -10" /></g><path d="M 438.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">term</h2><svg class="railroad-diagram" height="2072" viewBox="0 0 700.5 2072" width="700.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M660.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h230.5" /><path d="M410.0 31h230.5" /><g class="terminal ">
+<path d="M290.5 31h0.0" /><path d="M336.0 31h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="290.5" y="20"></rect><text x="313.25" y="35">&apos;-&apos;</text></g><path d="M336.0 31h10" /><path d="M346.0 31h10" /><g class="non-terminal ">
+<path d="M356.0 31h0.0" /><path d="M410.0 31h0.0" /><rect height="22" width="54" x="356" y="20"></rect><text x="383" y="35">term</text></g></g><path d="M640.5 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h230.5" /><path d="M410.0 61h230.5" /><g class="terminal ">
+<path d="M290.5 61h0.0" /><path d="M336.0 61h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="290.5" y="50"></rect><text x="313.25" y="65">&apos;!&apos;</text></g><path d="M336.0 61h10" /><path d="M346.0 61h10" /><g class="non-terminal ">
+<path d="M356.0 61h0.0" /><path d="M410.0 61h0.0" /><rect height="22" width="54" x="356" y="50"></rect><text x="383" y="65">term</text></g></g><path d="M640.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 91h230.5" /><path d="M410.0 91h230.5" /><g class="terminal ">
+<path d="M290.5 91h0.0" /><path d="M336.0 91h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="290.5" y="80"></rect><text x="313.25" y="95">&apos;~&apos;</text></g><path d="M336.0 91h10" /><path d="M346.0 91h10" /><g class="non-terminal ">
+<path d="M356.0 91h0.0" /><path d="M410.0 91h0.0" /><rect height="22" width="54" x="356" y="80"></rect><text x="383" y="95">term</text></g></g><path d="M640.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 121h205.0" /><path d="M435.5 121h205.0" /><g class="terminal ">
+<path d="M265.0 121h0.0" /><path d="M353.0 121h0.0" /><rect height="22" rx="10" ry="10" width="88" x="265" y="110"></rect><text x="309" y="125">FILETEST</text></g><path d="M353.0 121h10" /><path d="M363.0 121h10" /><g class="non-terminal ">
+<path d="M373.0 121h0.0" /><path d="M435.5 121h0.0" /><rect height="22" width="62.5" x="373" y="110"></rect><text x="404.25" y="125">sexpr</text></g></g><path d="M640.5 121a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v100a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 151h197.75" /><path d="M442.75 151h197.75" /><g class="terminal ">
+<path d="M257.75 151h0.0" /><path d="M303.25 151h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="257.75" y="140"></rect><text x="280.5" y="155">&apos;(&apos;</text></g><path d="M303.25 151h10" /><path d="M313.25 151h10" /><g class="non-terminal ">
+<path d="M323.25 151h0.0" /><path d="M377.25 151h0.0" /><rect height="22" width="54" x="323.25" y="140"></rect><text x="350.25" y="155">expr</text></g><path d="M377.25 151h10" /><path d="M387.25 151h10" /><g class="terminal ">
+<path d="M397.25 151h0.0" /><path d="M442.75 151h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="397.25" y="140"></rect><text x="420" y="155">&apos;)&apos;</text></g></g><path d="M640.5 151a10 10 0 0 0 10 -10v-100a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v130a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 181h234.75" /><path d="M405.75 181h234.75" /><g class="terminal ">
+<path d="M294.75 181h0.0" /><path d="M340.25 181h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="294.75" y="170"></rect><text x="317.5" y="185">&apos;(&apos;</text></g><path d="M340.25 181h10" /><path d="M350.25 181h10" /><g class="terminal ">
+<path d="M360.25 181h0.0" /><path d="M405.75 181h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="360.25" y="170"></rect><text x="383" y="185">&apos;)&apos;</text></g></g><path d="M640.5 181a10 10 0 0 0 10 -10v-130a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v160a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 211h230.5" /><path d="M410.0 211h230.5" /><g class="terminal ">
+<path d="M290.5 211h0.0" /><path d="M327.5 211h0.0" /><rect height="22" rx="10" ry="10" width="37" x="290.5" y="200"></rect><text x="309" y="215">DO</text></g><path d="M327.5 211h10" /><path d="M337.5 211h10" /><g class="non-terminal ">
+<path d="M347.5 211h0.0" /><path d="M410.0 211h0.0" /><rect height="22" width="62.5" x="347.5" y="200"></rect><text x="378.75" y="215">block</text></g></g><path d="M640.5 211a10 10 0 0 0 10 -10v-160a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v190a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 241h267.5" /><path d="M373.0 241h267.5" /><g class="terminal ">
+<path d="M327.5 241h0.0" /><path d="M373.0 241h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="327.5" y="230"></rect><text x="350.25" y="245">REG</text></g></g><path d="M640.5 241a10 10 0 0 0 10 -10v-190a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v220a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 271h165.0" /><path d="M475.5 271h165.0" /><g class="terminal ">
+<path d="M225.0 271h0.0" /><path d="M270.5 271h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="225" y="260"></rect><text x="247.75" y="275">REG</text></g><path d="M270.5 271h10" /><path d="M280.5 271h10" /><g class="terminal ">
+<path d="M290.5 271h0.0" /><path d="M336.0 271h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="290.5" y="260"></rect><text x="313.25" y="275">&apos;[&apos;</text></g><path d="M336.0 271h10" /><path d="M346.0 271h10" /><g class="non-terminal ">
+<path d="M356.0 271h0.0" /><path d="M410.0 271h0.0" /><rect height="22" width="54" x="356" y="260"></rect><text x="383" y="275">expr</text></g><path d="M410.0 271h10" /><path d="M420.0 271h10" /><g class="terminal ">
+<path d="M430.0 271h0.0" /><path d="M475.5 271h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="430" y="260"></rect><text x="452.75" y="275">&apos;]&apos;</text></g></g><path d="M640.5 271a10 10 0 0 0 10 -10v-220a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v250a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 301h267.5" /><path d="M373.0 301h267.5" /><g class="terminal ">
+<path d="M327.5 301h0.0" /><path d="M373.0 301h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="327.5" y="290"></rect><text x="350.25" y="305">ARY</text></g></g><path d="M640.5 301a10 10 0 0 0 10 -10v-250a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v280a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 331h165.0" /><path d="M475.5 331h165.0" /><g class="terminal ">
+<path d="M225.0 331h0.0" /><path d="M270.5 331h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="225" y="320"></rect><text x="247.75" y="335">REG</text></g><path d="M270.5 331h10" /><path d="M280.5 331h10" /><g class="terminal ">
+<path d="M290.5 331h0.0" /><path d="M336.0 331h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="290.5" y="320"></rect><text x="313.25" y="335">&apos;{&apos;</text></g><path d="M336.0 331h10" /><path d="M346.0 331h10" /><g class="non-terminal ">
+<path d="M356.0 331h0.0" /><path d="M410.0 331h0.0" /><rect height="22" width="54" x="356" y="320"></rect><text x="383" y="335">expr</text></g><path d="M410.0 331h10" /><path d="M420.0 331h10" /><g class="terminal ">
+<path d="M430.0 331h0.0" /><path d="M475.5 331h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="430" y="320"></rect><text x="452.75" y="335">&apos;}&apos;</text></g></g><path d="M640.5 331a10 10 0 0 0 10 -10v-280a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v310a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 361h254.75" /><path d="M385.75 361h254.75" /><g class="terminal ">
+<path d="M314.75 361h0.0" /><path d="M385.75 361h0.0" /><rect height="22" rx="10" ry="10" width="71" x="314.75" y="350"></rect><text x="350.25" y="365">ARYLEN</text></g></g><path d="M640.5 361a10 10 0 0 0 10 -10v-310a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v340a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 391h250.5" /><path d="M390.0 391h250.5" /><g class="terminal ">
+<path d="M310.5 391h0.0" /><path d="M390.0 391h0.0" /><rect height="22" rx="10" ry="10" width="79.5" x="310.5" y="380"></rect><text x="350.25" y="395">RSTRING</text></g></g><path d="M640.5 391a10 10 0 0 0 10 -10v-340a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v370a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 421h250.5" /><path d="M390.0 421h250.5" /><g class="terminal ">
+<path d="M310.5 421h0.0" /><path d="M390.0 421h0.0" /><rect height="22" rx="10" ry="10" width="79.5" x="310.5" y="410"></rect><text x="350.25" y="425">PATTERN</text></g></g><path d="M640.5 421a10 10 0 0 0 10 -10v-370a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v400a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 451h259.0" /><path d="M381.5 451h259.0" /><g class="terminal ">
+<path d="M319.0 451h0.0" /><path d="M381.5 451h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="319" y="440"></rect><text x="350.25" y="455">SUBST</text></g></g><path d="M640.5 451a10 10 0 0 0 10 -10v-400a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v430a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 481h259.0" /><path d="M381.5 481h259.0" /><g class="terminal ">
+<path d="M319.0 481h0.0" /><path d="M381.5 481h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="319" y="470"></rect><text x="350.25" y="485">TRANS</text></g></g><path d="M640.5 481a10 10 0 0 0 10 -10v-430a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v460a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 511h132.25" /><path d="M508.25 511h132.25" /><g class="terminal ">
+<path d="M192.25 511h0.0" /><path d="M229.25 511h0.0" /><rect height="22" rx="10" ry="10" width="37" x="192.25" y="500"></rect><text x="210.75" y="515">DO</text></g><path d="M229.25 511h10" /><path d="M239.25 511h10" /><g class="terminal ">
+<path d="M249.25 511h0.0" /><path d="M303.25 511h0.0" /><rect height="22" rx="10" ry="10" width="54" x="249.25" y="500"></rect><text x="276.25" y="515">WORD</text></g><path d="M303.25 511h10" /><path d="M313.25 511h10" /><g class="terminal ">
+<path d="M323.25 511h0.0" /><path d="M368.75 511h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="323.25" y="500"></rect><text x="346" y="515">&apos;(&apos;</text></g><path d="M368.75 511h10" /><path d="M378.75 511h10" /><g class="non-terminal ">
+<path d="M388.75 511h0.0" /><path d="M442.75 511h0.0" /><rect height="22" width="54" x="388.75" y="500"></rect><text x="415.75" y="515">expr</text></g><path d="M442.75 511h10" /><path d="M452.75 511h10" /><g class="terminal ">
+<path d="M462.75 511h0.0" /><path d="M508.25 511h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="462.75" y="500"></rect><text x="485.5" y="515">&apos;)&apos;</text></g></g><path d="M640.5 511a10 10 0 0 0 10 -10v-460a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v490a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 541h169.25" /><path d="M471.25 541h169.25" /><g class="terminal ">
+<path d="M229.25 541h0.0" /><path d="M266.25 541h0.0" /><rect height="22" rx="10" ry="10" width="37" x="229.25" y="530"></rect><text x="247.75" y="545">DO</text></g><path d="M266.25 541h10" /><path d="M276.25 541h10" /><g class="terminal ">
+<path d="M286.25 541h0.0" /><path d="M340.25 541h0.0" /><rect height="22" rx="10" ry="10" width="54" x="286.25" y="530"></rect><text x="313.25" y="545">WORD</text></g><path d="M340.25 541h10" /><path d="M350.25 541h10" /><g class="terminal ">
+<path d="M360.25 541h0.0" /><path d="M405.75 541h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="360.25" y="530"></rect><text x="383" y="545">&apos;(&apos;</text></g><path d="M405.75 541h10" /><path d="M415.75 541h10" /><g class="terminal ">
+<path d="M425.75 541h0.0" /><path d="M471.25 541h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="425.75" y="530"></rect><text x="448.5" y="545">&apos;)&apos;</text></g></g><path d="M640.5 541a10 10 0 0 0 10 -10v-490a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v520a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 571h254.75" /><path d="M385.75 571h254.75" /><g class="terminal ">
+<path d="M314.75 571h0.0" /><path d="M385.75 571h0.0" /><rect height="22" rx="10" ry="10" width="71" x="314.75" y="560"></rect><text x="350.25" y="575">LOOPEX</text></g></g><path d="M640.5 571a10 10 0 0 0 10 -10v-520a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v550a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 601h217.75" /><path d="M422.75 601h217.75" /><g class="terminal ">
+<path d="M277.75 601h0.0" /><path d="M348.75 601h0.0" /><rect height="22" rx="10" ry="10" width="71" x="277.75" y="590"></rect><text x="313.25" y="605">LOOPEX</text></g><path d="M348.75 601h10" /><path d="M358.75 601h10" /><g class="terminal ">
+<path d="M368.75 601h0.0" /><path d="M422.75 601h0.0" /><rect height="22" rx="10" ry="10" width="54" x="368.75" y="590"></rect><text x="395.75" y="605">WORD</text></g></g><path d="M640.5 601a10 10 0 0 0 10 -10v-550a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v580a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 631h259.0" /><path d="M381.5 631h259.0" /><g class="terminal ">
+<path d="M319.0 631h0.0" /><path d="M381.5 631h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="319" y="620"></rect><text x="350.25" y="635">UNIOP</text></g></g><path d="M640.5 631a10 10 0 0 0 10 -10v-580a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v610a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 661h217.75" /><path d="M422.75 661h217.75" /><g class="terminal ">
+<path d="M277.75 661h0.0" /><path d="M340.25 661h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="277.75" y="650"></rect><text x="309" y="665">UNIOP</text></g><path d="M340.25 661h10" /><path d="M350.25 661h10" /><g class="non-terminal ">
+<path d="M360.25 661h0.0" /><path d="M422.75 661h0.0" /><rect height="22" width="62.5" x="360.25" y="650"></rect><text x="391.5" y="665">sexpr</text></g></g><path d="M640.5 661a10 10 0 0 0 10 -10v-610a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v640a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 691h259.0" /><path d="M381.5 691h259.0" /><g class="terminal ">
+<path d="M319.0 691h0.0" /><path d="M381.5 691h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="319" y="680"></rect><text x="350.25" y="695">WRITE</text></g></g><path d="M640.5 691a10 10 0 0 0 10 -10v-640a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v670a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 721h193.5" /><path d="M447.0 721h193.5" /><g class="terminal ">
+<path d="M253.5 721h0.0" /><path d="M316.0 721h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="253.5" y="710"></rect><text x="284.75" y="725">WRITE</text></g><path d="M316.0 721h10" /><path d="M326.0 721h10" /><g class="terminal ">
+<path d="M336.0 721h0.0" /><path d="M381.5 721h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="336" y="710"></rect><text x="358.75" y="725">&apos;(&apos;</text></g><path d="M381.5 721h10" /><path d="M391.5 721h10" /><g class="terminal ">
+<path d="M401.5 721h0.0" /><path d="M447.0 721h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="401.5" y="710"></rect><text x="424.25" y="725">&apos;)&apos;</text></g></g><path d="M640.5 721a10 10 0 0 0 10 -10v-670a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v700a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 751h156.5" /><path d="M484.0 751h156.5" /><g class="terminal ">
+<path d="M216.5 751h0.0" /><path d="M279.0 751h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="216.5" y="740"></rect><text x="247.75" y="755">WRITE</text></g><path d="M279.0 751h10" /><path d="M289.0 751h10" /><g class="terminal ">
+<path d="M299.0 751h0.0" /><path d="M344.5 751h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="299" y="740"></rect><text x="321.75" y="755">&apos;(&apos;</text></g><path d="M344.5 751h10" /><path d="M354.5 751h10" /><g class="terminal ">
+<path d="M364.5 751h0.0" /><path d="M418.5 751h0.0" /><rect height="22" rx="10" ry="10" width="54" x="364.5" y="740"></rect><text x="391.5" y="755">WORD</text></g><path d="M418.5 751h10" /><path d="M428.5 751h10" /><g class="terminal ">
+<path d="M438.5 751h0.0" /><path d="M484.0 751h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="438.5" y="740"></rect><text x="461.25" y="755">&apos;)&apos;</text></g></g><path d="M640.5 751a10 10 0 0 0 10 -10v-700a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v730a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 781h156.5" /><path d="M484.0 781h156.5" /><g class="terminal ">
+<path d="M216.5 781h0.0" /><path d="M279.0 781h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="216.5" y="770"></rect><text x="247.75" y="785">WRITE</text></g><path d="M279.0 781h10" /><path d="M289.0 781h10" /><g class="terminal ">
+<path d="M299.0 781h0.0" /><path d="M344.5 781h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="299" y="770"></rect><text x="321.75" y="785">&apos;(&apos;</text></g><path d="M344.5 781h10" /><path d="M354.5 781h10" /><g class="non-terminal ">
+<path d="M364.5 781h0.0" /><path d="M418.5 781h0.0" /><rect height="22" width="54" x="364.5" y="770"></rect><text x="391.5" y="785">expr</text></g><path d="M418.5 781h10" /><path d="M428.5 781h10" /><g class="terminal ">
+<path d="M438.5 781h0.0" /><path d="M484.0 781h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="438.5" y="770"></rect><text x="461.25" y="785">&apos;)&apos;</text></g></g><path d="M640.5 781a10 10 0 0 0 10 -10v-730a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v760a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 811h152.25" /><path d="M488.25 811h152.25" /><g class="terminal ">
+<path d="M212.25 811h0.0" /><path d="M283.25 811h0.0" /><rect height="22" rx="10" ry="10" width="71" x="212.25" y="800"></rect><text x="247.75" y="815">SELECT</text></g><path d="M283.25 811h10" /><path d="M293.25 811h10" /><g class="terminal ">
+<path d="M303.25 811h0.0" /><path d="M348.75 811h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="303.25" y="800"></rect><text x="326" y="815">&apos;(&apos;</text></g><path d="M348.75 811h10" /><path d="M358.75 811h10" /><g class="terminal ">
+<path d="M368.75 811h0.0" /><path d="M422.75 811h0.0" /><rect height="22" rx="10" ry="10" width="54" x="368.75" y="800"></rect><text x="395.75" y="815">WORD</text></g><path d="M422.75 811h10" /><path d="M432.75 811h10" /><g class="terminal ">
+<path d="M442.75 811h0.0" /><path d="M488.25 811h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="442.75" y="800"></rect><text x="465.5" y="815">&apos;)&apos;</text></g></g><path d="M640.5 811a10 10 0 0 0 10 -10v-760a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v790a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 841h152.25" /><path d="M488.25 841h152.25" /><g class="terminal ">
+<path d="M212.25 841h0.0" /><path d="M283.25 841h0.0" /><rect height="22" rx="10" ry="10" width="71" x="212.25" y="830"></rect><text x="247.75" y="845">SELECT</text></g><path d="M283.25 841h10" /><path d="M293.25 841h10" /><g class="terminal ">
+<path d="M303.25 841h0.0" /><path d="M348.75 841h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="303.25" y="830"></rect><text x="326" y="845">&apos;(&apos;</text></g><path d="M348.75 841h10" /><path d="M358.75 841h10" /><g class="non-terminal ">
+<path d="M368.75 841h0.0" /><path d="M422.75 841h0.0" /><rect height="22" width="54" x="368.75" y="830"></rect><text x="395.75" y="845">expr</text></g><path d="M422.75 841h10" /><path d="M432.75 841h10" /><g class="terminal ">
+<path d="M442.75 841h0.0" /><path d="M488.25 841h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="442.75" y="830"></rect><text x="465.5" y="845">&apos;)&apos;</text></g></g><path d="M640.5 841a10 10 0 0 0 10 -10v-790a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v820a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 871h226.25" /><path d="M414.25 871h226.25" /><g class="terminal ">
+<path d="M286.25 871h0.0" /><path d="M340.25 871h0.0" /><rect height="22" rx="10" ry="10" width="54" x="286.25" y="860"></rect><text x="313.25" y="875">OPEN</text></g><path d="M340.25 871h10" /><path d="M350.25 871h10" /><g class="terminal ">
+<path d="M360.25 871h0.0" /><path d="M414.25 871h0.0" /><rect height="22" rx="10" ry="10" width="54" x="360.25" y="860"></rect><text x="387.25" y="875">WORD</text></g></g><path d="M640.5 871a10 10 0 0 0 10 -10v-820a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v850a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 901h160.75" /><path d="M479.75 901h160.75" /><g class="terminal ">
+<path d="M220.75 901h0.0" /><path d="M274.75 901h0.0" /><rect height="22" rx="10" ry="10" width="54" x="220.75" y="890"></rect><text x="247.75" y="905">OPEN</text></g><path d="M274.75 901h10" /><path d="M284.75 901h10" /><g class="terminal ">
+<path d="M294.75 901h0.0" /><path d="M340.25 901h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="294.75" y="890"></rect><text x="317.5" y="905">&apos;(&apos;</text></g><path d="M340.25 901h10" /><path d="M350.25 901h10" /><g class="terminal ">
+<path d="M360.25 901h0.0" /><path d="M414.25 901h0.0" /><rect height="22" rx="10" ry="10" width="54" x="360.25" y="890"></rect><text x="387.25" y="905">WORD</text></g><path d="M414.25 901h10" /><path d="M424.25 901h10" /><g class="terminal ">
+<path d="M434.25 901h0.0" /><path d="M479.75 901h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="434.25" y="890"></rect><text x="457" y="905">&apos;)&apos;</text></g></g><path d="M640.5 901a10 10 0 0 0 10 -10v-850a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v880a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 931h91.0" /><path d="M549.5 931h91.0" /><g class="terminal ">
+<path d="M151.0 931h0.0" /><path d="M205.0 931h0.0" /><rect height="22" rx="10" ry="10" width="54" x="151" y="920"></rect><text x="178" y="935">OPEN</text></g><path d="M205.0 931h10" /><path d="M215.0 931h10" /><g class="terminal ">
+<path d="M225.0 931h0.0" /><path d="M270.5 931h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="225" y="920"></rect><text x="247.75" y="935">&apos;(&apos;</text></g><path d="M270.5 931h10" /><path d="M280.5 931h10" /><g class="terminal ">
+<path d="M290.5 931h0.0" /><path d="M344.5 931h0.0" /><rect height="22" rx="10" ry="10" width="54" x="290.5" y="920"></rect><text x="317.5" y="935">WORD</text></g><path d="M344.5 931h10" /><path d="M354.5 931h10" /><g class="terminal ">
+<path d="M364.5 931h0.0" /><path d="M410.0 931h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="364.5" y="920"></rect><text x="387.25" y="935">&apos;,&apos;</text></g><path d="M410.0 931h10" /><path d="M420.0 931h10" /><g class="non-terminal ">
+<path d="M430.0 931h0.0" /><path d="M484.0 931h0.0" /><rect height="22" width="54" x="430" y="920"></rect><text x="457" y="935">expr</text></g><path d="M484.0 931h10" /><path d="M494.0 931h10" /><g class="terminal ">
+<path d="M504.0 931h0.0" /><path d="M549.5 931h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="504" y="920"></rect><text x="526.75" y="935">&apos;)&apos;</text></g></g><path d="M640.5 931a10 10 0 0 0 10 -10v-880a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v910a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 961h156.5" /><path d="M484.0 961h156.5" /><g class="terminal ">
+<path d="M216.5 961h0.0" /><path d="M279.0 961h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="216.5" y="950"></rect><text x="247.75" y="965">CLOSE</text></g><path d="M279.0 961h10" /><path d="M289.0 961h10" /><g class="terminal ">
+<path d="M299.0 961h0.0" /><path d="M344.5 961h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="299" y="950"></rect><text x="321.75" y="965">&apos;(&apos;</text></g><path d="M344.5 961h10" /><path d="M354.5 961h10" /><g class="terminal ">
+<path d="M364.5 961h0.0" /><path d="M418.5 961h0.0" /><rect height="22" rx="10" ry="10" width="54" x="364.5" y="950"></rect><text x="391.5" y="965">WORD</text></g><path d="M418.5 961h10" /><path d="M428.5 961h10" /><g class="terminal ">
+<path d="M438.5 961h0.0" /><path d="M484.0 961h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="438.5" y="950"></rect><text x="461.25" y="965">&apos;)&apos;</text></g></g><path d="M640.5 961a10 10 0 0 0 10 -10v-910a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v940a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 991h222.0" /><path d="M418.5 991h222.0" /><g class="terminal ">
+<path d="M282.0 991h0.0" /><path d="M344.5 991h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="282" y="980"></rect><text x="313.25" y="995">CLOSE</text></g><path d="M344.5 991h10" /><path d="M354.5 991h10" /><g class="terminal ">
+<path d="M364.5 991h0.0" /><path d="M418.5 991h0.0" /><rect height="22" rx="10" ry="10" width="54" x="364.5" y="980"></rect><text x="391.5" y="995">WORD</text></g></g><path d="M640.5 991a10 10 0 0 0 10 -10v-940a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v970a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1021h160.75" /><path d="M479.75 1021h160.75" /><g class="terminal ">
+<path d="M220.75 1021h0.0" /><path d="M274.75 1021h0.0" /><rect height="22" rx="10" ry="10" width="54" x="220.75" y="1010"></rect><text x="247.75" y="1025">FEOF</text></g><path d="M274.75 1021h10" /><path d="M284.75 1021h10" /><g class="terminal ">
+<path d="M294.75 1021h0.0" /><path d="M340.25 1021h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="294.75" y="1010"></rect><text x="317.5" y="1025">&apos;(&apos;</text></g><path d="M340.25 1021h10" /><path d="M350.25 1021h10" /><g class="terminal ">
+<path d="M360.25 1021h0.0" /><path d="M414.25 1021h0.0" /><rect height="22" rx="10" ry="10" width="54" x="360.25" y="1010"></rect><text x="387.25" y="1025">WORD</text></g><path d="M414.25 1021h10" /><path d="M424.25 1021h10" /><g class="terminal ">
+<path d="M434.25 1021h0.0" /><path d="M479.75 1021h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="434.25" y="1010"></rect><text x="457" y="1025">&apos;)&apos;</text></g></g><path d="M640.5 1021a10 10 0 0 0 10 -10v-970a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1000a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1051h197.75" /><path d="M442.75 1051h197.75" /><g class="terminal ">
+<path d="M257.75 1051h0.0" /><path d="M311.75 1051h0.0" /><rect height="22" rx="10" ry="10" width="54" x="257.75" y="1040"></rect><text x="284.75" y="1055">FEOF</text></g><path d="M311.75 1051h10" /><path d="M321.75 1051h10" /><g class="terminal ">
+<path d="M331.75 1051h0.0" /><path d="M377.25 1051h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="331.75" y="1040"></rect><text x="354.5" y="1055">&apos;(&apos;</text></g><path d="M377.25 1051h10" /><path d="M387.25 1051h10" /><g class="terminal ">
+<path d="M397.25 1051h0.0" /><path d="M442.75 1051h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="397.25" y="1040"></rect><text x="420" y="1055">&apos;)&apos;</text></g></g><path d="M640.5 1051a10 10 0 0 0 10 -10v-1000a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1030a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1081h263.25" /><path d="M377.25 1081h263.25" /><g class="terminal ">
+<path d="M323.25 1081h0.0" /><path d="M377.25 1081h0.0" /><rect height="22" rx="10" ry="10" width="54" x="323.25" y="1070"></rect><text x="350.25" y="1085">FEOF</text></g></g><path d="M640.5 1081a10 10 0 0 0 10 -10v-1030a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1060a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1111h160.75" /><path d="M479.75 1111h160.75" /><g class="terminal ">
+<path d="M220.75 1111h0.0" /><path d="M274.75 1111h0.0" /><rect height="22" rx="10" ry="10" width="54" x="220.75" y="1100"></rect><text x="247.75" y="1115">TELL</text></g><path d="M274.75 1111h10" /><path d="M284.75 1111h10" /><g class="terminal ">
+<path d="M294.75 1111h0.0" /><path d="M340.25 1111h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="294.75" y="1100"></rect><text x="317.5" y="1115">&apos;(&apos;</text></g><path d="M340.25 1111h10" /><path d="M350.25 1111h10" /><g class="terminal ">
+<path d="M360.25 1111h0.0" /><path d="M414.25 1111h0.0" /><rect height="22" rx="10" ry="10" width="54" x="360.25" y="1100"></rect><text x="387.25" y="1115">WORD</text></g><path d="M414.25 1111h10" /><path d="M424.25 1111h10" /><g class="terminal ">
+<path d="M434.25 1111h0.0" /><path d="M479.75 1111h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="434.25" y="1100"></rect><text x="457" y="1115">&apos;)&apos;</text></g></g><path d="M640.5 1111a10 10 0 0 0 10 -10v-1060a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1090a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1141h263.25" /><path d="M377.25 1141h263.25" /><g class="terminal ">
+<path d="M323.25 1141h0.0" /><path d="M377.25 1141h0.0" /><rect height="22" rx="10" ry="10" width="54" x="323.25" y="1130"></rect><text x="350.25" y="1145">TELL</text></g></g><path d="M640.5 1141a10 10 0 0 0 10 -10v-1090a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1120a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1171h17.0" /><path d="M623.5 1171h17.0" /><g class="terminal ">
+<path d="M77.0 1171h0.0" /><path d="M131.0 1171h0.0" /><rect height="22" rx="10" ry="10" width="54" x="77" y="1160"></rect><text x="104" y="1175">SEEK</text></g><path d="M131.0 1171h10" /><path d="M141.0 1171h10" /><g class="terminal ">
+<path d="M151.0 1171h0.0" /><path d="M196.5 1171h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="151" y="1160"></rect><text x="173.75" y="1175">&apos;(&apos;</text></g><path d="M196.5 1171h10" /><path d="M206.5 1171h10" /><g class="terminal ">
+<path d="M216.5 1171h0.0" /><path d="M270.5 1171h0.0" /><rect height="22" rx="10" ry="10" width="54" x="216.5" y="1160"></rect><text x="243.5" y="1175">WORD</text></g><path d="M270.5 1171h10" /><path d="M280.5 1171h10" /><g class="terminal ">
+<path d="M290.5 1171h0.0" /><path d="M336.0 1171h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="290.5" y="1160"></rect><text x="313.25" y="1175">&apos;,&apos;</text></g><path d="M336.0 1171h10" /><path d="M346.0 1171h10" /><g class="non-terminal ">
+<path d="M356.0 1171h0.0" /><path d="M418.5 1171h0.0" /><rect height="22" width="62.5" x="356" y="1160"></rect><text x="387.25" y="1175">sexpr</text></g><path d="M418.5 1171h10" /><path d="M428.5 1171h10" /><g class="terminal ">
+<path d="M438.5 1171h0.0" /><path d="M484.0 1171h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="438.5" y="1160"></rect><text x="461.25" y="1175">&apos;,&apos;</text></g><path d="M484.0 1171h10" /><path d="M494.0 1171h10" /><g class="non-terminal ">
+<path d="M504.0 1171h0.0" /><path d="M558.0 1171h0.0" /><rect height="22" width="54" x="504" y="1160"></rect><text x="531" y="1175">expr</text></g><path d="M558.0 1171h10" /><path d="M568.0 1171h10" /><g class="terminal ">
+<path d="M578.0 1171h0.0" /><path d="M623.5 1171h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="578" y="1160"></rect><text x="600.75" y="1175">&apos;)&apos;</text></g></g><path d="M640.5 1171a10 10 0 0 0 10 -10v-1120a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1150a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1201h91.0" /><path d="M549.5 1201h91.0" /><g class="terminal ">
+<path d="M151.0 1201h0.0" /><path d="M205.0 1201h0.0" /><rect height="22" rx="10" ry="10" width="54" x="151" y="1190"></rect><text x="178" y="1205">PUSH</text></g><path d="M205.0 1201h10" /><path d="M215.0 1201h10" /><g class="terminal ">
+<path d="M225.0 1201h0.0" /><path d="M270.5 1201h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="225" y="1190"></rect><text x="247.75" y="1205">&apos;(&apos;</text></g><path d="M270.5 1201h10" /><path d="M280.5 1201h10" /><g class="terminal ">
+<path d="M290.5 1201h0.0" /><path d="M344.5 1201h0.0" /><rect height="22" rx="10" ry="10" width="54" x="290.5" y="1190"></rect><text x="317.5" y="1205">WORD</text></g><path d="M344.5 1201h10" /><path d="M354.5 1201h10" /><g class="terminal ">
+<path d="M364.5 1201h0.0" /><path d="M410.0 1201h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="364.5" y="1190"></rect><text x="387.25" y="1205">&apos;,&apos;</text></g><path d="M410.0 1201h10" /><path d="M420.0 1201h10" /><g class="non-terminal ">
+<path d="M430.0 1201h0.0" /><path d="M484.0 1201h0.0" /><rect height="22" width="54" x="430" y="1190"></rect><text x="457" y="1205">expr</text></g><path d="M484.0 1201h10" /><path d="M494.0 1201h10" /><g class="terminal ">
+<path d="M504.0 1201h0.0" /><path d="M549.5 1201h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="504" y="1190"></rect><text x="526.75" y="1205">&apos;)&apos;</text></g></g><path d="M640.5 1201a10 10 0 0 0 10 -10v-1150a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1180a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1231h95.25" /><path d="M545.25 1231h95.25" /><g class="terminal ">
+<path d="M155.25 1231h0.0" /><path d="M209.25 1231h0.0" /><rect height="22" rx="10" ry="10" width="54" x="155.25" y="1220"></rect><text x="182.25" y="1235">PUSH</text></g><path d="M209.25 1231h10" /><path d="M219.25 1231h10" /><g class="terminal ">
+<path d="M229.25 1231h0.0" /><path d="M274.75 1231h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="229.25" y="1220"></rect><text x="252" y="1235">&apos;(&apos;</text></g><path d="M274.75 1231h10" /><path d="M284.75 1231h10" /><g class="terminal ">
+<path d="M294.75 1231h0.0" /><path d="M340.25 1231h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="294.75" y="1220"></rect><text x="317.5" y="1235">ARY</text></g><path d="M340.25 1231h10" /><path d="M350.25 1231h10" /><g class="terminal ">
+<path d="M360.25 1231h0.0" /><path d="M405.75 1231h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="360.25" y="1220"></rect><text x="383" y="1235">&apos;,&apos;</text></g><path d="M405.75 1231h10" /><path d="M415.75 1231h10" /><g class="non-terminal ">
+<path d="M425.75 1231h0.0" /><path d="M479.75 1231h0.0" /><rect height="22" width="54" x="425.75" y="1220"></rect><text x="452.75" y="1235">expr</text></g><path d="M479.75 1231h10" /><path d="M489.75 1231h10" /><g class="terminal ">
+<path d="M499.75 1231h0.0" /><path d="M545.25 1231h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="499.75" y="1220"></rect><text x="522.5" y="1235">&apos;)&apos;</text></g></g><path d="M640.5 1231a10 10 0 0 0 10 -10v-1180a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1210a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1261h230.5" /><path d="M410.0 1261h230.5" /><g class="terminal ">
+<path d="M290.5 1261h0.0" /><path d="M336.0 1261h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="290.5" y="1250"></rect><text x="313.25" y="1265">POP</text></g><path d="M336.0 1261h10" /><path d="M346.0 1261h10" /><g class="terminal ">
+<path d="M356.0 1261h0.0" /><path d="M410.0 1261h0.0" /><rect height="22" rx="10" ry="10" width="54" x="356" y="1250"></rect><text x="383" y="1265">WORD</text></g></g><path d="M640.5 1261a10 10 0 0 0 10 -10v-1210a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1240a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1291h165.0" /><path d="M475.5 1291h165.0" /><g class="terminal ">
+<path d="M225.0 1291h0.0" /><path d="M270.5 1291h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="225" y="1280"></rect><text x="247.75" y="1295">POP</text></g><path d="M270.5 1291h10" /><path d="M280.5 1291h10" /><g class="terminal ">
+<path d="M290.5 1291h0.0" /><path d="M336.0 1291h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="290.5" y="1280"></rect><text x="313.25" y="1295">&apos;(&apos;</text></g><path d="M336.0 1291h10" /><path d="M346.0 1291h10" /><g class="terminal ">
+<path d="M356.0 1291h0.0" /><path d="M410.0 1291h0.0" /><rect height="22" rx="10" ry="10" width="54" x="356" y="1280"></rect><text x="383" y="1295">WORD</text></g><path d="M410.0 1291h10" /><path d="M420.0 1291h10" /><g class="terminal ">
+<path d="M430.0 1291h0.0" /><path d="M475.5 1291h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="430" y="1280"></rect><text x="452.75" y="1295">&apos;)&apos;</text></g></g><path d="M640.5 1291a10 10 0 0 0 10 -10v-1240a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1270a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1321h234.75" /><path d="M405.75 1321h234.75" /><g class="terminal ">
+<path d="M294.75 1321h0.0" /><path d="M340.25 1321h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="294.75" y="1310"></rect><text x="317.5" y="1325">POP</text></g><path d="M340.25 1321h10" /><path d="M350.25 1321h10" /><g class="terminal ">
+<path d="M360.25 1321h0.0" /><path d="M405.75 1321h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="360.25" y="1310"></rect><text x="383" y="1325">ARY</text></g></g><path d="M640.5 1321a10 10 0 0 0 10 -10v-1270a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1300a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1351h169.25" /><path d="M471.25 1351h169.25" /><g class="terminal ">
+<path d="M229.25 1351h0.0" /><path d="M274.75 1351h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="229.25" y="1340"></rect><text x="252" y="1355">POP</text></g><path d="M274.75 1351h10" /><path d="M284.75 1351h10" /><g class="terminal ">
+<path d="M294.75 1351h0.0" /><path d="M340.25 1351h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="294.75" y="1340"></rect><text x="317.5" y="1355">&apos;(&apos;</text></g><path d="M340.25 1351h10" /><path d="M350.25 1351h10" /><g class="terminal ">
+<path d="M360.25 1351h0.0" /><path d="M405.75 1351h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="360.25" y="1340"></rect><text x="383" y="1355">ARY</text></g><path d="M405.75 1351h10" /><path d="M415.75 1351h10" /><g class="terminal ">
+<path d="M425.75 1351h0.0" /><path d="M471.25 1351h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="425.75" y="1340"></rect><text x="448.5" y="1355">&apos;)&apos;</text></g></g><path d="M640.5 1351a10 10 0 0 0 10 -10v-1300a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1330a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1381h222.0" /><path d="M418.5 1381h222.0" /><g class="terminal ">
+<path d="M282.0 1381h0.0" /><path d="M344.5 1381h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="282" y="1370"></rect><text x="313.25" y="1385">SHIFT</text></g><path d="M344.5 1381h10" /><path d="M354.5 1381h10" /><g class="terminal ">
+<path d="M364.5 1381h0.0" /><path d="M418.5 1381h0.0" /><rect height="22" rx="10" ry="10" width="54" x="364.5" y="1370"></rect><text x="391.5" y="1385">WORD</text></g></g><path d="M640.5 1381a10 10 0 0 0 10 -10v-1330a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1360a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1411h156.5" /><path d="M484.0 1411h156.5" /><g class="terminal ">
+<path d="M216.5 1411h0.0" /><path d="M279.0 1411h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="216.5" y="1400"></rect><text x="247.75" y="1415">SHIFT</text></g><path d="M279.0 1411h10" /><path d="M289.0 1411h10" /><g class="terminal ">
+<path d="M299.0 1411h0.0" /><path d="M344.5 1411h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="299" y="1400"></rect><text x="321.75" y="1415">&apos;(&apos;</text></g><path d="M344.5 1411h10" /><path d="M354.5 1411h10" /><g class="terminal ">
+<path d="M364.5 1411h0.0" /><path d="M418.5 1411h0.0" /><rect height="22" rx="10" ry="10" width="54" x="364.5" y="1400"></rect><text x="391.5" y="1415">WORD</text></g><path d="M418.5 1411h10" /><path d="M428.5 1411h10" /><g class="terminal ">
+<path d="M438.5 1411h0.0" /><path d="M484.0 1411h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="438.5" y="1400"></rect><text x="461.25" y="1415">&apos;)&apos;</text></g></g><path d="M640.5 1411a10 10 0 0 0 10 -10v-1360a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1390a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1441h226.25" /><path d="M414.25 1441h226.25" /><g class="terminal ">
+<path d="M286.25 1441h0.0" /><path d="M348.75 1441h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="286.25" y="1430"></rect><text x="317.5" y="1445">SHIFT</text></g><path d="M348.75 1441h10" /><path d="M358.75 1441h10" /><g class="terminal ">
+<path d="M368.75 1441h0.0" /><path d="M414.25 1441h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="368.75" y="1430"></rect><text x="391.5" y="1445">ARY</text></g></g><path d="M640.5 1441a10 10 0 0 0 10 -10v-1390a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1420a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1471h160.75" /><path d="M479.75 1471h160.75" /><g class="terminal ">
+<path d="M220.75 1471h0.0" /><path d="M283.25 1471h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="220.75" y="1460"></rect><text x="252" y="1475">SHIFT</text></g><path d="M283.25 1471h10" /><path d="M293.25 1471h10" /><g class="terminal ">
+<path d="M303.25 1471h0.0" /><path d="M348.75 1471h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="303.25" y="1460"></rect><text x="326" y="1475">&apos;(&apos;</text></g><path d="M348.75 1471h10" /><path d="M358.75 1471h10" /><g class="terminal ">
+<path d="M368.75 1471h0.0" /><path d="M414.25 1471h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="368.75" y="1460"></rect><text x="391.5" y="1475">ARY</text></g><path d="M414.25 1471h10" /><path d="M424.25 1471h10" /><g class="terminal ">
+<path d="M434.25 1471h0.0" /><path d="M479.75 1471h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="434.25" y="1460"></rect><text x="457" y="1475">&apos;)&apos;</text></g></g><path d="M640.5 1471a10 10 0 0 0 10 -10v-1420a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1450a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1501h259.0" /><path d="M381.5 1501h259.0" /><g class="terminal ">
+<path d="M319.0 1501h0.0" /><path d="M381.5 1501h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="319" y="1490"></rect><text x="350.25" y="1505">SHIFT</text></g></g><path d="M640.5 1501a10 10 0 0 0 10 -10v-1450a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1480a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1531h259.0" /><path d="M381.5 1531h259.0" /><g class="terminal ">
+<path d="M319.0 1531h0.0" /><path d="M381.5 1531h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="319" y="1520"></rect><text x="350.25" y="1535">SPLIT</text></g></g><path d="M640.5 1531a10 10 0 0 0 10 -10v-1480a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1510a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1561h156.5" /><path d="M484.0 1561h156.5" /><g class="terminal ">
+<path d="M216.5 1561h0.0" /><path d="M279.0 1561h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="216.5" y="1550"></rect><text x="247.75" y="1565">SPLIT</text></g><path d="M279.0 1561h10" /><path d="M289.0 1561h10" /><g class="terminal ">
+<path d="M299.0 1561h0.0" /><path d="M344.5 1561h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="299" y="1550"></rect><text x="321.75" y="1565">&apos;(&apos;</text></g><path d="M344.5 1561h10" /><path d="M354.5 1561h10" /><g class="terminal ">
+<path d="M364.5 1561h0.0" /><path d="M418.5 1561h0.0" /><rect height="22" rx="10" ry="10" width="54" x="364.5" y="1550"></rect><text x="391.5" y="1565">WORD</text></g><path d="M418.5 1561h10" /><path d="M428.5 1561h10" /><g class="terminal ">
+<path d="M438.5 1561h0.0" /><path d="M484.0 1561h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="438.5" y="1550"></rect><text x="461.25" y="1565">&apos;)&apos;</text></g></g><path d="M640.5 1561a10 10 0 0 0 10 -10v-1510a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1540a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1591h74.0" /><path d="M566.5 1591h74.0" /><g class="terminal ">
+<path d="M134.0 1591h0.0" /><path d="M196.5 1591h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="134" y="1580"></rect><text x="165.25" y="1595">SPLIT</text></g><path d="M196.5 1591h10" /><path d="M206.5 1591h10" /><g class="terminal ">
+<path d="M216.5 1591h0.0" /><path d="M262.0 1591h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="216.5" y="1580"></rect><text x="239.25" y="1595">&apos;(&apos;</text></g><path d="M262.0 1591h10" /><path d="M272.0 1591h10" /><g class="terminal ">
+<path d="M282.0 1591h0.0" /><path d="M336.0 1591h0.0" /><rect height="22" rx="10" ry="10" width="54" x="282" y="1580"></rect><text x="309" y="1595">WORD</text></g><path d="M336.0 1591h10" /><path d="M346.0 1591h10" /><g class="terminal ">
+<path d="M356.0 1591h0.0" /><path d="M401.5 1591h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="356" y="1580"></rect><text x="378.75" y="1595">&apos;,&apos;</text></g><path d="M401.5 1591h10" /><path d="M411.5 1591h10" /><g class="terminal ">
+<path d="M421.5 1591h0.0" /><path d="M501.0 1591h0.0" /><rect height="22" rx="10" ry="10" width="79.5" x="421.5" y="1580"></rect><text x="461.25" y="1595">PATTERN</text></g><path d="M501.0 1591h10" /><path d="M511.0 1591h10" /><g class="terminal ">
+<path d="M521.0 1591h0.0" /><path d="M566.5 1591h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="521" y="1580"></rect><text x="543.75" y="1595">&apos;)&apos;</text></g></g><path d="M640.5 1591a10 10 0 0 0 10 -10v-1540a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1570a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1621h0.0" /><path d="M640.5 1621h0.0" /><g class="terminal ">
+<path d="M60.0 1621h0.0" /><path d="M122.5 1621h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="60" y="1610"></rect><text x="91.25" y="1625">SPLIT</text></g><path d="M122.5 1621h10" /><path d="M132.5 1621h10" /><g class="terminal ">
+<path d="M142.5 1621h0.0" /><path d="M188.0 1621h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="142.5" y="1610"></rect><text x="165.25" y="1625">&apos;(&apos;</text></g><path d="M188.0 1621h10" /><path d="M198.0 1621h10" /><g class="terminal ">
+<path d="M208.0 1621h0.0" /><path d="M262.0 1621h0.0" /><rect height="22" rx="10" ry="10" width="54" x="208" y="1610"></rect><text x="235" y="1625">WORD</text></g><path d="M262.0 1621h10" /><path d="M272.0 1621h10" /><g class="terminal ">
+<path d="M282.0 1621h0.0" /><path d="M327.5 1621h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="282" y="1610"></rect><text x="304.75" y="1625">&apos;,&apos;</text></g><path d="M327.5 1621h10" /><path d="M337.5 1621h10" /><g class="terminal ">
+<path d="M347.5 1621h0.0" /><path d="M427.0 1621h0.0" /><rect height="22" rx="10" ry="10" width="79.5" x="347.5" y="1610"></rect><text x="387.25" y="1625">PATTERN</text></g><path d="M427.0 1621h10" /><path d="M437.0 1621h10" /><g class="terminal ">
+<path d="M447.0 1621h0.0" /><path d="M492.5 1621h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="447" y="1610"></rect><text x="469.75" y="1625">&apos;,&apos;</text></g><path d="M492.5 1621h10" /><path d="M502.5 1621h10" /><g class="non-terminal ">
+<path d="M512.5 1621h0.0" /><path d="M575.0 1621h0.0" /><rect height="22" width="62.5" x="512.5" y="1610"></rect><text x="543.75" y="1625">sexpr</text></g><path d="M575.0 1621h10" /><path d="M585.0 1621h10" /><g class="terminal ">
+<path d="M595.0 1621h0.0" /><path d="M640.5 1621h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="595" y="1610"></rect><text x="617.75" y="1625">&apos;)&apos;</text></g></g><path d="M640.5 1621a10 10 0 0 0 10 -10v-1570a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1600a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1651h78.25" /><path d="M562.25 1651h78.25" /><g class="terminal ">
+<path d="M138.25 1651h0.0" /><path d="M200.75 1651h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="138.25" y="1640"></rect><text x="169.5" y="1655">SPLIT</text></g><path d="M200.75 1651h10" /><path d="M210.75 1651h10" /><g class="terminal ">
+<path d="M220.75 1651h0.0" /><path d="M266.25 1651h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="220.75" y="1640"></rect><text x="243.5" y="1655">&apos;(&apos;</text></g><path d="M266.25 1651h10" /><path d="M276.25 1651h10" /><g class="non-terminal ">
+<path d="M286.25 1651h0.0" /><path d="M348.75 1651h0.0" /><rect height="22" width="62.5" x="286.25" y="1640"></rect><text x="317.5" y="1655">sexpr</text></g><path d="M348.75 1651h10" /><path d="M358.75 1651h10" /><g class="terminal ">
+<path d="M368.75 1651h0.0" /><path d="M414.25 1651h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="368.75" y="1640"></rect><text x="391.5" y="1655">&apos;,&apos;</text></g><path d="M414.25 1651h10" /><path d="M424.25 1651h10" /><g class="non-terminal ">
+<path d="M434.25 1651h0.0" /><path d="M496.75 1651h0.0" /><rect height="22" width="62.5" x="434.25" y="1640"></rect><text x="465.5" y="1655">sexpr</text></g><path d="M496.75 1651h10" /><path d="M506.75 1651h10" /><g class="terminal ">
+<path d="M516.75 1651h0.0" /><path d="M562.25 1651h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="516.75" y="1640"></rect><text x="539.5" y="1655">&apos;)&apos;</text></g></g><path d="M640.5 1651a10 10 0 0 0 10 -10v-1600a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1630a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1681h152.25" /><path d="M488.25 1681h152.25" /><g class="terminal ">
+<path d="M212.25 1681h0.0" /><path d="M274.75 1681h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="212.25" y="1670"></rect><text x="243.5" y="1685">SPLIT</text></g><path d="M274.75 1681h10" /><path d="M284.75 1681h10" /><g class="terminal ">
+<path d="M294.75 1681h0.0" /><path d="M340.25 1681h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="294.75" y="1670"></rect><text x="317.5" y="1685">&apos;(&apos;</text></g><path d="M340.25 1681h10" /><path d="M350.25 1681h10" /><g class="non-terminal ">
+<path d="M360.25 1681h0.0" /><path d="M422.75 1681h0.0" /><rect height="22" width="62.5" x="360.25" y="1670"></rect><text x="391.5" y="1685">sexpr</text></g><path d="M422.75 1681h10" /><path d="M432.75 1681h10" /><g class="terminal ">
+<path d="M442.75 1681h0.0" /><path d="M488.25 1681h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="442.75" y="1670"></rect><text x="465.5" y="1685">&apos;)&apos;</text></g></g><path d="M640.5 1681a10 10 0 0 0 10 -10v-1630a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1660a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1711h91.0" /><path d="M549.5 1711h91.0" /><g class="terminal ">
+<path d="M151.0 1711h0.0" /><path d="M205.0 1711h0.0" /><rect height="22" rx="10" ry="10" width="54" x="151" y="1700"></rect><text x="178" y="1715">JOIN</text></g><path d="M205.0 1711h10" /><path d="M215.0 1711h10" /><g class="terminal ">
+<path d="M225.0 1711h0.0" /><path d="M270.5 1711h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="225" y="1700"></rect><text x="247.75" y="1715">&apos;(&apos;</text></g><path d="M270.5 1711h10" /><path d="M280.5 1711h10" /><g class="terminal ">
+<path d="M290.5 1711h0.0" /><path d="M344.5 1711h0.0" /><rect height="22" rx="10" ry="10" width="54" x="290.5" y="1700"></rect><text x="317.5" y="1715">WORD</text></g><path d="M344.5 1711h10" /><path d="M354.5 1711h10" /><g class="terminal ">
+<path d="M364.5 1711h0.0" /><path d="M410.0 1711h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="364.5" y="1700"></rect><text x="387.25" y="1715">&apos;,&apos;</text></g><path d="M410.0 1711h10" /><path d="M420.0 1711h10" /><g class="non-terminal ">
+<path d="M430.0 1711h0.0" /><path d="M484.0 1711h0.0" /><rect height="22" width="54" x="430" y="1700"></rect><text x="457" y="1715">expr</text></g><path d="M484.0 1711h10" /><path d="M494.0 1711h10" /><g class="terminal ">
+<path d="M504.0 1711h0.0" /><path d="M549.5 1711h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="504" y="1700"></rect><text x="526.75" y="1715">&apos;)&apos;</text></g></g><path d="M640.5 1711a10 10 0 0 0 10 -10v-1660a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1690a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1741h86.75" /><path d="M553.75 1741h86.75" /><g class="terminal ">
+<path d="M146.75 1741h0.0" /><path d="M200.75 1741h0.0" /><rect height="22" rx="10" ry="10" width="54" x="146.75" y="1730"></rect><text x="173.75" y="1745">JOIN</text></g><path d="M200.75 1741h10" /><path d="M210.75 1741h10" /><g class="terminal ">
+<path d="M220.75 1741h0.0" /><path d="M266.25 1741h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="220.75" y="1730"></rect><text x="243.5" y="1745">&apos;(&apos;</text></g><path d="M266.25 1741h10" /><path d="M276.25 1741h10" /><g class="non-terminal ">
+<path d="M286.25 1741h0.0" /><path d="M348.75 1741h0.0" /><rect height="22" width="62.5" x="286.25" y="1730"></rect><text x="317.5" y="1745">sexpr</text></g><path d="M348.75 1741h10" /><path d="M358.75 1741h10" /><g class="terminal ">
+<path d="M368.75 1741h0.0" /><path d="M414.25 1741h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="368.75" y="1730"></rect><text x="391.5" y="1745">&apos;,&apos;</text></g><path d="M414.25 1741h10" /><path d="M424.25 1741h10" /><g class="non-terminal ">
+<path d="M434.25 1741h0.0" /><path d="M488.25 1741h0.0" /><rect height="22" width="54" x="434.25" y="1730"></rect><text x="461.25" y="1745">expr</text></g><path d="M488.25 1741h10" /><path d="M498.25 1741h10" /><g class="terminal ">
+<path d="M508.25 1741h0.0" /><path d="M553.75 1741h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="508.25" y="1730"></rect><text x="531" y="1745">&apos;)&apos;</text></g></g><path d="M640.5 1741a10 10 0 0 0 10 -10v-1690a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1720a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1771h148.0" /><path d="M492.5 1771h148.0" /><g class="terminal ">
+<path d="M208.0 1771h0.0" /><path d="M287.5 1771h0.0" /><rect height="22" rx="10" ry="10" width="79.5" x="208" y="1760"></rect><text x="247.75" y="1775">SPRINTF</text></g><path d="M287.5 1771h10" /><path d="M297.5 1771h10" /><g class="terminal ">
+<path d="M307.5 1771h0.0" /><path d="M353.0 1771h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="307.5" y="1760"></rect><text x="330.25" y="1775">&apos;(&apos;</text></g><path d="M353.0 1771h10" /><path d="M363.0 1771h10" /><g class="non-terminal ">
+<path d="M373.0 1771h0.0" /><path d="M427.0 1771h0.0" /><rect height="22" width="54" x="373" y="1760"></rect><text x="400" y="1775">expr</text></g><path d="M427.0 1771h10" /><path d="M437.0 1771h10" /><g class="terminal ">
+<path d="M447.0 1771h0.0" /><path d="M492.5 1771h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="447" y="1760"></rect><text x="469.75" y="1775">&apos;)&apos;</text></g></g><path d="M640.5 1771a10 10 0 0 0 10 -10v-1720a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1750a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1801h160.75" /><path d="M479.75 1801h160.75" /><g class="terminal ">
+<path d="M220.75 1801h0.0" /><path d="M274.75 1801h0.0" /><rect height="22" rx="10" ry="10" width="54" x="220.75" y="1790"></rect><text x="247.75" y="1805">STAT</text></g><path d="M274.75 1801h10" /><path d="M284.75 1801h10" /><g class="terminal ">
+<path d="M294.75 1801h0.0" /><path d="M340.25 1801h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="294.75" y="1790"></rect><text x="317.5" y="1805">&apos;(&apos;</text></g><path d="M340.25 1801h10" /><path d="M350.25 1801h10" /><g class="terminal ">
+<path d="M360.25 1801h0.0" /><path d="M414.25 1801h0.0" /><rect height="22" rx="10" ry="10" width="54" x="360.25" y="1790"></rect><text x="387.25" y="1805">WORD</text></g><path d="M414.25 1801h10" /><path d="M424.25 1801h10" /><g class="terminal ">
+<path d="M434.25 1801h0.0" /><path d="M479.75 1801h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="434.25" y="1790"></rect><text x="457" y="1805">&apos;)&apos;</text></g></g><path d="M640.5 1801a10 10 0 0 0 10 -10v-1750a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1780a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1831h160.75" /><path d="M479.75 1831h160.75" /><g class="terminal ">
+<path d="M220.75 1831h0.0" /><path d="M274.75 1831h0.0" /><rect height="22" rx="10" ry="10" width="54" x="220.75" y="1820"></rect><text x="247.75" y="1835">STAT</text></g><path d="M274.75 1831h10" /><path d="M284.75 1831h10" /><g class="terminal ">
+<path d="M294.75 1831h0.0" /><path d="M340.25 1831h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="294.75" y="1820"></rect><text x="317.5" y="1835">&apos;(&apos;</text></g><path d="M340.25 1831h10" /><path d="M350.25 1831h10" /><g class="non-terminal ">
+<path d="M360.25 1831h0.0" /><path d="M414.25 1831h0.0" /><rect height="22" width="54" x="360.25" y="1820"></rect><text x="387.25" y="1835">expr</text></g><path d="M414.25 1831h10" /><path d="M424.25 1831h10" /><g class="terminal ">
+<path d="M434.25 1831h0.0" /><path d="M479.75 1831h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="434.25" y="1820"></rect><text x="457" y="1835">&apos;)&apos;</text></g></g><path d="M640.5 1831a10 10 0 0 0 10 -10v-1780a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1810a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1861h263.25" /><path d="M377.25 1861h263.25" /><g class="terminal ">
+<path d="M323.25 1861h0.0" /><path d="M377.25 1861h0.0" /><rect height="22" rx="10" ry="10" width="54" x="323.25" y="1850"></rect><text x="350.25" y="1865">CHOP</text></g></g><path d="M640.5 1861a10 10 0 0 0 10 -10v-1810a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1840a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1891h160.75" /><path d="M479.75 1891h160.75" /><g class="terminal ">
+<path d="M220.75 1891h0.0" /><path d="M274.75 1891h0.0" /><rect height="22" rx="10" ry="10" width="54" x="220.75" y="1880"></rect><text x="247.75" y="1895">CHOP</text></g><path d="M274.75 1891h10" /><path d="M284.75 1891h10" /><g class="terminal ">
+<path d="M294.75 1891h0.0" /><path d="M340.25 1891h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="294.75" y="1880"></rect><text x="317.5" y="1895">&apos;(&apos;</text></g><path d="M340.25 1891h10" /><path d="M350.25 1891h10" /><g class="non-terminal ">
+<path d="M360.25 1891h0.0" /><path d="M414.25 1891h0.0" /><rect height="22" width="54" x="360.25" y="1880"></rect><text x="387.25" y="1895">expr</text></g><path d="M414.25 1891h10" /><path d="M424.25 1891h10" /><g class="terminal ">
+<path d="M434.25 1891h0.0" /><path d="M479.75 1891h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="434.25" y="1880"></rect><text x="457" y="1895">&apos;)&apos;</text></g></g><path d="M640.5 1891a10 10 0 0 0 10 -10v-1840a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1870a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1921h259.0" /><path d="M381.5 1921h259.0" /><g class="terminal ">
+<path d="M319.0 1921h0.0" /><path d="M381.5 1921h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="319" y="1910"></rect><text x="350.25" y="1925">FUNC0</text></g></g><path d="M640.5 1921a10 10 0 0 0 10 -10v-1870a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1900a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1951h156.5" /><path d="M484.0 1951h156.5" /><g class="terminal ">
+<path d="M216.5 1951h0.0" /><path d="M279.0 1951h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="216.5" y="1940"></rect><text x="247.75" y="1955">FUNC1</text></g><path d="M279.0 1951h10" /><path d="M289.0 1951h10" /><g class="terminal ">
+<path d="M299.0 1951h0.0" /><path d="M344.5 1951h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="299" y="1940"></rect><text x="321.75" y="1955">&apos;(&apos;</text></g><path d="M344.5 1951h10" /><path d="M354.5 1951h10" /><g class="non-terminal ">
+<path d="M364.5 1951h0.0" /><path d="M418.5 1951h0.0" /><rect height="22" width="54" x="364.5" y="1940"></rect><text x="391.5" y="1955">expr</text></g><path d="M418.5 1951h10" /><path d="M428.5 1951h10" /><g class="terminal ">
+<path d="M438.5 1951h0.0" /><path d="M484.0 1951h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="438.5" y="1940"></rect><text x="461.25" y="1955">&apos;)&apos;</text></g></g><path d="M640.5 1951a10 10 0 0 0 10 -10v-1900a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1930a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 1981h82.5" /><path d="M558.0 1981h82.5" /><g class="terminal ">
+<path d="M142.5 1981h0.0" /><path d="M205.0 1981h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="142.5" y="1970"></rect><text x="173.75" y="1985">FUNC2</text></g><path d="M205.0 1981h10" /><path d="M215.0 1981h10" /><g class="terminal ">
+<path d="M225.0 1981h0.0" /><path d="M270.5 1981h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="225" y="1970"></rect><text x="247.75" y="1985">&apos;(&apos;</text></g><path d="M270.5 1981h10" /><path d="M280.5 1981h10" /><g class="non-terminal ">
+<path d="M290.5 1981h0.0" /><path d="M353.0 1981h0.0" /><rect height="22" width="62.5" x="290.5" y="1970"></rect><text x="321.75" y="1985">sexpr</text></g><path d="M353.0 1981h10" /><path d="M363.0 1981h10" /><g class="terminal ">
+<path d="M373.0 1981h0.0" /><path d="M418.5 1981h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="373" y="1970"></rect><text x="395.75" y="1985">&apos;,&apos;</text></g><path d="M418.5 1981h10" /><path d="M428.5 1981h10" /><g class="non-terminal ">
+<path d="M438.5 1981h0.0" /><path d="M492.5 1981h0.0" /><rect height="22" width="54" x="438.5" y="1970"></rect><text x="465.5" y="1985">expr</text></g><path d="M492.5 1981h10" /><path d="M502.5 1981h10" /><g class="terminal ">
+<path d="M512.5 1981h0.0" /><path d="M558.0 1981h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="512.5" y="1970"></rect><text x="535.25" y="1985">&apos;)&apos;</text></g></g><path d="M640.5 1981a10 10 0 0 0 10 -10v-1930a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1960a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 2011h8.5" /><path d="M632.0 2011h8.5" /><g class="terminal ">
+<path d="M68.5 2011h0.0" /><path d="M131.0 2011h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="68.5" y="2000"></rect><text x="99.75" y="2015">FUNC3</text></g><path d="M131.0 2011h10" /><path d="M141.0 2011h10" /><g class="terminal ">
+<path d="M151.0 2011h0.0" /><path d="M196.5 2011h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="151" y="2000"></rect><text x="173.75" y="2015">&apos;(&apos;</text></g><path d="M196.5 2011h10" /><path d="M206.5 2011h10" /><g class="non-terminal ">
+<path d="M216.5 2011h0.0" /><path d="M279.0 2011h0.0" /><rect height="22" width="62.5" x="216.5" y="2000"></rect><text x="247.75" y="2015">sexpr</text></g><path d="M279.0 2011h10" /><path d="M289.0 2011h10" /><g class="terminal ">
+<path d="M299.0 2011h0.0" /><path d="M344.5 2011h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="299" y="2000"></rect><text x="321.75" y="2015">&apos;,&apos;</text></g><path d="M344.5 2011h10" /><path d="M354.5 2011h10" /><g class="non-terminal ">
+<path d="M364.5 2011h0.0" /><path d="M427.0 2011h0.0" /><rect height="22" width="62.5" x="364.5" y="2000"></rect><text x="395.75" y="2015">sexpr</text></g><path d="M427.0 2011h10" /><path d="M437.0 2011h10" /><g class="terminal ">
+<path d="M447.0 2011h0.0" /><path d="M492.5 2011h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="447" y="2000"></rect><text x="469.75" y="2015">&apos;,&apos;</text></g><path d="M492.5 2011h10" /><path d="M502.5 2011h10" /><g class="non-terminal ">
+<path d="M512.5 2011h0.0" /><path d="M566.5 2011h0.0" /><rect height="22" width="54" x="512.5" y="2000"></rect><text x="539.5" y="2015">expr</text></g><path d="M566.5 2011h10" /><path d="M576.5 2011h10" /><g class="terminal ">
+<path d="M586.5 2011h0.0" /><path d="M632.0 2011h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="586.5" y="2000"></rect><text x="609.25" y="2015">&apos;)&apos;</text></g></g><path d="M640.5 2011a10 10 0 0 0 10 -10v-1960a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v1990a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 2041h148.0" /><path d="M492.5 2041h148.0" /><g class="terminal ">
+<path d="M208.0 2041h0.0" /><path d="M287.5 2041h0.0" /><rect height="22" rx="10" ry="10" width="79.5" x="208" y="2030"></rect><text x="247.75" y="2045">STABFUN</text></g><path d="M287.5 2041h10" /><path d="M297.5 2041h10" /><g class="terminal ">
+<path d="M307.5 2041h0.0" /><path d="M353.0 2041h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="307.5" y="2030"></rect><text x="330.25" y="2045">&apos;(&apos;</text></g><path d="M353.0 2041h10" /><path d="M363.0 2041h10" /><g class="terminal ">
+<path d="M373.0 2041h0.0" /><path d="M427.0 2041h0.0" /><rect height="22" rx="10" ry="10" width="54" x="373" y="2030"></rect><text x="400" y="2045">WORD</text></g><path d="M427.0 2041h10" /><path d="M437.0 2041h10" /><g class="terminal ">
+<path d="M447.0 2041h0.0" /><path d="M492.5 2041h0.0" /><rect height="22" rx="10" ry="10" width="45.5" x="447" y="2030"></rect><text x="469.75" y="2045">&apos;)&apos;</text></g></g><path d="M640.5 2041a10 10 0 0 0 10 -10v-1990a10 10 0 0 1 10 -10" /></g><path d="M 660.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+<h2 class="diagram-header">print</h2><svg class="railroad-diagram" height="152" viewBox="0 0 330.5 152" width="330.5">
+<g transform="translate(.5 .5)">
+<g>
+<path d="M20 21v20m10 -20v20m-10 -10h20" /></g><g>
+<path d="M40 31h0.0" /><path d="M290.5 31h0.0" /><path d="M40.0 31h20" /><g>
+<path d="M60.0 31h74.0" /><path d="M196.5 31h74.0" /><g class="terminal ">
+<path d="M134.0 31h0.0" /><path d="M196.5 31h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="134" y="20"></rect><text x="165.25" y="35">PRINT</text></g></g><path d="M270.5 31h20" /><path d="M40.0 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 61h37.0" /><path d="M233.5 61h37.0" /><g class="terminal ">
+<path d="M97.0 61h0.0" /><path d="M159.5 61h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="97" y="50"></rect><text x="128.25" y="65">PRINT</text></g><path d="M159.5 61h10" /><path d="M169.5 61h10" /><g class="non-terminal ">
+<path d="M179.5 61h0.0" /><path d="M233.5 61h0.0" /><rect height="22" width="54" x="179.5" y="50"></rect><text x="206.5" y="65">expr</text></g></g><path d="M270.5 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 91h37.0" /><path d="M233.5 91h37.0" /><g class="terminal ">
+<path d="M97.0 91h0.0" /><path d="M159.5 91h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="97" y="80"></rect><text x="128.25" y="95">PRINT</text></g><path d="M159.5 91h10" /><path d="M169.5 91h10" /><g class="terminal ">
+<path d="M179.5 91h0.0" /><path d="M233.5 91h0.0" /><rect height="22" rx="10" ry="10" width="54" x="179.5" y="80"></rect><text x="206.5" y="95">WORD</text></g></g><path d="M270.5 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10" /><path d="M40.0 31a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10" /><g>
+<path d="M60.0 121h0.0" /><path d="M270.5 121h0.0" /><g class="terminal ">
+<path d="M60.0 121h0.0" /><path d="M122.5 121h0.0" /><rect height="22" rx="10" ry="10" width="62.5" x="60" y="110"></rect><text x="91.25" y="125">PRINT</text></g><path d="M122.5 121h10" /><path d="M132.5 121h10" /><g class="terminal ">
+<path d="M142.5 121h0.0" /><path d="M196.5 121h0.0" /><rect height="22" rx="10" ry="10" width="54" x="142.5" y="110"></rect><text x="169.5" y="125">WORD</text></g><path d="M196.5 121h10" /><path d="M206.5 121h10" /><g class="non-terminal ">
+<path d="M216.5 121h0.0" /><path d="M270.5 121h0.0" /><rect height="22" width="54" x="216.5" y="110"></rect><text x="243.5" y="125">expr</text></g></g><path d="M270.5 121a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10" /></g><path d="M 290.5 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path></g></svg>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      function addHoverEffect(selector, hoverClass, relatedSelector, relatedHoverClass, getTextElements) {
+        document.querySelectorAll(selector).forEach(element => {
+          element.addEventListener("mouseenter", () => {
+            element.classList.add(hoverClass);
+            getTextElements(element).forEach(textEl => {
+              if (!relatedSelector) return;
+              getElementsByText(relatedSelector, textEl.textContent).forEach(related => {
+                related.classList.add(relatedHoverClass);
+              });
+            });
+          });
+
+          element.addEventListener("mouseleave", () => {
+            element.classList.remove(hoverClass);
+            if (!relatedSelector) return;
+            getTextElements(element).forEach(textEl => {
+              getElementsByText(relatedSelector, textEl.textContent).forEach(related => {
+                related.classList.remove(relatedHoverClass);
+              });
+            });
+          });
+        });
+      }
+
+      function getElementsByText(selector, text) {
+        return [...document.querySelectorAll(selector)].filter(el => el.textContent.trim() === text.trim());
+      }
+
+      function getParentElementsByText(selector, text) {
+        return [...document.querySelectorAll(selector)].filter(el =>
+          [...el.querySelectorAll("text")].some(textEl => textEl.textContent.trim() === text.trim())
+        );
+      }
+
+      function scrollToMatchingHeader() {
+        document.querySelectorAll("g.non-terminal").forEach(element => {
+          element.addEventListener("click", () => {
+            const textElements = [...element.querySelectorAll("text")];
+            for (const textEl of textElements) {
+              const targetHeader = getElementsByText("h2", textEl.textContent)[0];
+              if (targetHeader) {
+                targetHeader.scrollIntoView({ behavior: "smooth", block: "start" });
+                break;
+              }
+            }
+          });
+        });
+      }
+
+      addHoverEffect("h2", "hover-header", "g.non-terminal", "hover-g", element => [element]);
+      addHoverEffect("g.non-terminal", "hover-g", "h2", "hover-header",
+        element => [...element.querySelectorAll("text")]
+      );
+      addHoverEffect("g.terminal", "hover-g", "", "", element => [element]);
+      scrollToMatchingHeader();
+    });
+  </script>
+</body>
+</html>
